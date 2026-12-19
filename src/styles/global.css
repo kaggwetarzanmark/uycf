@@ -154,8 +154,8 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
 .button-dark { background: var(--navy); color: var(--white); }
 .button-dark:hover { background: var(--navy-3); color: var(--white); }
 .button-text { min-height: 0; padding: 0; border: 0; color: var(--blue); }
-.btn-yellow { min-height: 46px; padding-inline: 24px; background: var(--white); color: var(--navy); font-size: .9rem; }
-.btn-yellow:hover { background: var(--yellow); color: var(--navy); }
+.btn-yellow { min-height: 46px; padding-inline: 24px; background: var(--yellow); color: var(--navy); font-size: .9rem; }
+.btn-yellow:hover { background: #ffc64e; color: var(--navy); }
 
 .hero {
   position: relative;
@@ -230,11 +230,18 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
 .hero-proof {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
   margin-top: 24px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(7, 27, 53, .42);
+  backdrop-filter: blur(12px);
   color: #d3deea;
-  font-size: .8rem;
-  font-weight: 600;
+  font-size: .76rem;
+  font-weight: 700;
 }
 .proof-people { display: flex; flex: 0 0 49px; align-items: center; }
 .proof-avatar { display: block; flex: 0 0 16px; width: 16px; height: 16px; border-radius: 50%; }
@@ -243,6 +250,8 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
 .proof-avatar-green { background: var(--green); }
 .proof-avatar-yellow { background: var(--yellow); }
 .proof-avatar-white { background: var(--white); }
+.proof-labels { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.proof-separator { color: var(--yellow); font-size: 1.1em; }
 
 .focus-strip { overflow: hidden; background: var(--yellow); color: var(--navy); }
 .focus-inner { overflow: hidden; }
