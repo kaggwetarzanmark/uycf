@@ -12,11 +12,8 @@ const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href={sectionHref('home')} aria-label="UYCF home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" />
-        </svg>
+      <span class="brand-mark">
+        <img src="/assets/logo.png" alt="" width="56" height="58" />
       </span>
       <span>UYCF<small>UGANDA YOUTH &amp; CHILDREN FOUNDATION</small></span>
     </a>
