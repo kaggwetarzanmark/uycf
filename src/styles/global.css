@@ -396,13 +396,17 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
     place-items: center;
     width: 56px;
     height: 56px;
+    padding: 0;
     border: 1px solid var(--line);
     border-radius: 14px;
     background: rgba(255, 255, 255, .04);
     color: var(--white);
     cursor: pointer;
     list-style: none;
+    appearance: none;
+    -webkit-appearance: none;
   }
+  .menu-toggle::marker { content: ""; }
   .menu-toggle::-webkit-details-marker { display: none; }
   .menu-icon { display: block; }
   .menu-close-icon, .nav-menu[open] .menu-open-icon { display: none; }

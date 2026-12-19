@@ -16,8 +16,8 @@ const path = Astro.url.pathname;
     </a>
     <details class="nav-menu" open>
       <summary class="menu-toggle" aria-label="Toggle primary navigation" title="Toggle primary navigation">
-        <HugeIcon icon={Menu01Icon} size={32} class="menu-icon menu-open-icon" />
-        <HugeIcon icon={Cancel01Icon} size={32} class="menu-icon menu-close-icon" />
+        <HugeIcon icon={Menu01Icon} size={36} class="menu-icon menu-open-icon" />
+        <HugeIcon icon={Cancel01Icon} size={36} class="menu-icon menu-close-icon" />
       </summary>
       <nav class="nav-links" aria-label="Primary navigation">
         {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
