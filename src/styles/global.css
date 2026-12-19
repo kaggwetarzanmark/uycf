@@ -239,7 +239,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
 .proof-people {
   position: relative;
   display: flex;
-  flex: 0 0 38px;
+  flex: 0 0 49px;
   align-items: center;
   height: 24px;
 }
@@ -255,19 +255,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
 .proof-avatar-blue { background: var(--blue); }
 .proof-avatar-green { background: var(--green); }
 .proof-avatar-yellow { background: var(--yellow); }
-.proof-seal {
-  position: absolute;
-  z-index: 1;
-  right: -1px;
-  bottom: -1px;
-  display: grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--yellow);
-  color: var(--navy);
-}
+.proof-avatar-white { background: var(--white); }
 .hero-proof > span:last-child { min-width: 0; }
 .focus-strip { overflow: hidden; background: var(--yellow); color: #15263b; }
 .focus-inner { overflow: hidden; padding-block: 0; }
