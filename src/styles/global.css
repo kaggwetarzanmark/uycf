@@ -227,24 +227,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
 .proof-dots span { width: 25px; height: 25px; margin-left: -5px; border: 2px solid var(--navy); border-radius: 50%; background: var(--blue); }
 .proof-dots span:nth-child(2) { background: var(--green); }
 .proof-dots span:nth-child(3) { background: var(--yellow); }
-.hero-float {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 30px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 17px;
-  border-radius: 14px;
-  background: var(--white);
-  color: var(--ink);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
-}
-.hero-float-icon { display: grid; flex: 0 0 48px; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--yellow); color: var(--navy); }
-.hero-float strong { display: block; font: 800 .9rem Manrope, sans-serif; }
-.hero-float small { display: block; color: #64758a; font-size: .7rem; }
-
 .focus-strip { overflow: hidden; background: var(--yellow); color: #15263b; }
 .focus-inner { overflow: hidden; padding-block: 0; }
 .focus-track { display: flex; width: max-content; animation: focus-marquee 28s linear infinite; will-change: transform; }
@@ -469,8 +451,6 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
   .hero-content { max-width: none; padding: 0; }
   .hero-copy { font-size: .98rem; }
   .hero-actions .button { min-height: 50px; }
-  .hero-float { position: relative; right: auto; bottom: auto; align-self: flex-start; max-width: 100%; margin-top: 26px; padding: 10px 12px; }
-  .hero-float-icon { flex-basis: 42px; width: 42px; height: 42px; }
   .hero-proof { margin-top: 25px; }
   .focus-item { padding: 16px 8px; font-size: .78rem; }
   .section { padding: 75px 0; }
