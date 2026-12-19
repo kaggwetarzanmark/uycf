@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.0",
     "astro": "^5.16.6"
   }
 }

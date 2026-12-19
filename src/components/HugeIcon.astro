@@ -1,0 +1,26 @@
+---
+type IconElement = readonly [string, Readonly<Record<string, string | number>>];
+interface Props {
+  icon: readonly IconElement[];
+  size?: number;
+  class?: string;
+}
+
+const { icon, size = 24, class: className } = Astro.props;
+---
+<svg class:list={['huge-icon', className]} viewBox="0 0 24 24" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  {icon.map(([element, attributes]) => {
+    if (element !== 'path' || typeof attributes.d !== 'string') {
+      throw new Error('Unsupported Hugeicons SVG data');
+    }
+
+    return <path
+      d={attributes.d}
+      fill={attributes.fill}
+      stroke={attributes.stroke ?? 'currentColor'}
+      stroke-width={attributes.strokeWidth}
+      stroke-linecap={attributes.strokeLinecap}
+      stroke-linejoin={attributes.strokeLinejoin}
+    />;
+  })}
+</svg>

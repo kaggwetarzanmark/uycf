@@ -5,6 +5,16 @@ import ProgramCard from '../components/ProgramCard.astro';
 import ImpactMetric from '../components/ImpactMetric.astro';
 import NewsCard from '../components/NewsCard.astro';
 import CallToAction from '../components/CallToAction.astro';
+import HugeIcon from '../components/HugeIcon.astro';
+import {
+  ArrowRight01Icon,
+  ArrowUpRight01Icon,
+  ComputerIcon,
+  HealthIcon,
+  PolicyIcon,
+  SparklesIcon,
+  UserGroupIcon
+} from '@hugeicons/core-free-icons';
 import { programs, impactMetrics, news } from '../data/site';
 ---
 <BaseLayout title="UYCF — Our Voice, Our Rights, Our Future" description="A youth-led organisation advancing the rights, wellbeing, participation and empowerment of children and youth in Uganda.">
@@ -16,7 +26,7 @@ import { programs, impactMetrics, news } from '../data/site';
           <h1>Our Voice.<br /><span class="blue">Our Rights.</span><br /><span class="green">Our Future.</span></h1>
           <p class="hero-copy">Every young person deserves the chance to be healthy, build their skills and shape the future of their community. We help make that possible.</p>
           <div class="hero-actions">
-            <ButtonLink href="/get-involved/" variant="amber">Be part of the change <span aria-hidden="true">↗</span></ButtonLink>
+            <ButtonLink href="/get-involved/" variant="amber">Be part of the change <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
             <ButtonLink href="/programs/" variant="outline">Explore our work</ButtonLink>
           </div>
           <div class="hero-proof">
@@ -29,7 +39,7 @@ import { programs, impactMetrics, news } from '../data/site';
             <img class="hero-image" src="/assets/uganda-sewing-training.jpg" alt="Ugandan woman working at a sewing machine" width="1024" height="683" fetchpriority="high" />
             <figcaption class="image-caption"><strong>Opportunity starts with being heard.</strong> Creating space for young people to learn, lead and thrive.</figcaption>
           </figure>
-          <div class="hero-float"><span class="hero-float-icon" aria-hidden="true">✳</span><span><strong>Young people first</strong><small>Voice · Skills · Opportunity</small></span></div>
+          <div class="hero-float"><span class="hero-float-icon"><HugeIcon icon={SparklesIcon} size={30} /></span><span><strong>Young people first</strong><small>Voice · Skills · Opportunity</small></span></div>
         </div>
       </div>
     </div>
@@ -37,10 +47,10 @@ import { programs, impactMetrics, news } from '../data/site';
 
   <div class="focus-strip" aria-label="Our areas of focus">
     <div class="container focus-inner">
-      <div class="focus-item"><span aria-hidden="true">✳</span>Health</div>
-      <div class="focus-item"><span aria-hidden="true">♡</span>Child &amp; Youth Rights</div>
-      <div class="focus-item"><span aria-hidden="true">⌘</span>Technology Empowerment</div>
-      <div class="focus-item"><span aria-hidden="true">◎</span>Policy Inclusion</div>
+      <div class="focus-item"><HugeIcon icon={HealthIcon} size={34} class="focus-icon" />Health</div>
+      <div class="focus-item"><HugeIcon icon={UserGroupIcon} size={34} class="focus-icon" />Child &amp; Youth Rights</div>
+      <div class="focus-item"><HugeIcon icon={ComputerIcon} size={34} class="focus-icon" />Technology Empowerment</div>
+      <div class="focus-item"><HugeIcon icon={PolicyIcon} size={34} class="focus-icon" />Policy Inclusion</div>
     </div>
   </div>
 
@@ -50,7 +60,7 @@ import { programs, impactMetrics, news } from '../data/site';
       <div class="about-copy">
         <p>Uganda Youth &amp; Children Foundation (UYCF) is a youth-led, non-profit organisation advancing the rights, wellbeing, participation and empowerment of children and youth.</p>
         <p>We work to bridge the gap between young people, communities and institutions for inclusive and sustainable development.</p>
-        <a class="text-link" href="/about/">Get to know us <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="/about/">Get to know us <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></a>
       </div>
     </div>
   </section>
@@ -112,7 +122,7 @@ import { programs, impactMetrics, news } from '../data/site';
           <span class="gallery-caption">Young people building practical skills</span>
         </a>
       </div>
-      <a class="gallery-link" href="/gallery/">View our work <span aria-hidden="true">→</span></a>
+      <a class="gallery-link" href="/gallery/">View our work <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></a>
     </div>
   </section>
 
@@ -122,9 +132,9 @@ import { programs, impactMetrics, news } from '../data/site';
       <h2>There is a place for you.</h2>
       <p style="color:var(--muted);max-width:590px">Your time, skills and support can help create meaningful opportunities for children and young people.</p>
       <div class="involved-grid">
-        <article class="involved-card"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="/get-involved/">Explore volunteering ↗</a></article>
-        <article class="involved-card"><h3>Partner</h3><p>Work with us to reach more communities and create lasting impact.</p><a href="/get-involved/">Explore partnership ↗</a></article>
-        <article class="involved-card"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="/contact/">Contact us about support ↗</a></article>
+        <article class="involved-card"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="/get-involved/">Explore volunteering <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
+        <article class="involved-card"><h3>Partner</h3><p>Work with us to reach more communities and create lasting impact.</p><a href="/get-involved/">Explore partnership <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
+        <article class="involved-card"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="/contact/">Contact us about support <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
       </div>
     </div>
   </section>
@@ -133,7 +143,7 @@ import { programs, impactMetrics, news } from '../data/site';
     <div class="container">
       <div class="news-head">
         <div><span class="eyebrow">News &amp; updates</span><h2>What we have been doing.</h2><p>Updates from outreach, training sessions and community events.</p></div>
-        <ButtonLink href="/news/" variant="outline">Read all news ↗</ButtonLink>
+        <ButtonLink href="/news/" variant="outline">Read all news <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
       </div>
       <div class="news-grid">{news.map((item) => <NewsCard {...item} />)}</div>
     </div>

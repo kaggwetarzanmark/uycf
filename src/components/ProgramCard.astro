@@ -1,12 +1,13 @@
 ---
-interface Props { title: string; text: string; accent: string; icon: string }
+import HugeIcon from './HugeIcon.astro';
+import { HealthIcon } from '@hugeicons/core-free-icons';
+
+interface Props { title: string; text: string; accent: string; icon: typeof HealthIcon }
 const { title, text, accent, icon } = Astro.props;
 ---
 <article class="card program-card">
   <span class:list={['program-icon', accent]} aria-hidden="true">
-    {icon === 'health' && <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" /><path d="M24 15v18M15 24h18" /></svg>}
-    {icon === 'skills' && <svg viewBox="0 0 48 48" fill="none"><rect x="9" y="8" width="30" height="25" rx="3" /><path d="M5 39h38l-4-6H9l-4 6ZM17 27h14" /></svg>}
-    {icon === 'advocacy' && <svg viewBox="0 0 48 48" fill="none"><path d="M7 19h10l20-8v26l-20-8H7zM17 29l4 10h9l-5-8M41 18c4 3 4 12 0 15" /></svg>}
+    <HugeIcon icon={icon} size={58} class="program-icon-svg" />
   </span>
   <h3>{title}</h3><p>{text}</p>
 </article>

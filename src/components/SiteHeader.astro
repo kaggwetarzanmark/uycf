@@ -1,4 +1,7 @@
 ---
+import HugeIcon from './HugeIcon.astro';
+import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
+
 const links = [
   ['/', 'Home'], ['/about/', 'About'], ['/programs/', 'Programs'], ['/impact/', 'Impact'],
   ['/get-involved/', 'Get Involved'], ['/news/', 'News'], ['/gallery/', 'Gallery'], ['/contact/', 'Contact']
@@ -13,13 +16,14 @@ const path = Astro.url.pathname;
     </a>
     <details class="nav-menu" open>
       <summary class="menu-toggle" aria-label="Toggle primary navigation" title="Toggle primary navigation">
-        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <HugeIcon icon={Menu01Icon} size={32} class="menu-icon menu-open-icon" />
+        <HugeIcon icon={Cancel01Icon} size={32} class="menu-icon menu-close-icon" />
       </summary>
       <nav class="nav-links" aria-label="Primary navigation">
         {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
       </nav>
     </details>
-    <a class="btn btn-yellow nav-donate" href="/contact/">Donate <span aria-hidden="true">↗</span></a>
+    <a class="btn btn-yellow nav-donate" href="/contact/">Donate <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
   </div>
 </header>
 
