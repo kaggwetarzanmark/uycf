@@ -16,6 +16,12 @@ import {
   UserGroupIcon
 } from '@hugeicons/core-free-icons';
 import { programs, impactMetrics, news } from '../data/site';
+const focusAreas = [
+  { label: 'Health', icon: HealthIcon },
+  { label: 'Child & Youth Rights', icon: UserGroupIcon },
+  { label: 'Technology Empowerment', icon: ComputerIcon },
+  { label: 'Policy Inclusion', icon: PolicyIcon }
+];
 ---
 <BaseLayout title="UYCF — Our Voice, Our Rights, Our Future" description="A youth-led organisation advancing the rights, wellbeing, participation and empowerment of children and youth in Uganda.">
   <section class="hero" id="home">
@@ -45,12 +51,16 @@ import { programs, impactMetrics, news } from '../data/site';
     </div>
   </section>
 
-  <div class="focus-strip" aria-label="Our areas of focus">
-    <div class="container focus-inner">
-      <div class="focus-item"><HugeIcon icon={HealthIcon} size={34} class="focus-icon" />Health</div>
-      <div class="focus-item"><HugeIcon icon={UserGroupIcon} size={34} class="focus-icon" />Child &amp; Youth Rights</div>
-      <div class="focus-item"><HugeIcon icon={ComputerIcon} size={34} class="focus-icon" />Technology Empowerment</div>
-      <div class="focus-item"><HugeIcon icon={PolicyIcon} size={34} class="focus-icon" />Policy Inclusion</div>
+  <div class="focus-strip">
+    <div class="container focus-inner" role="region" aria-label="Our areas of focus" tabindex="0">
+      <div class="focus-track">
+        <div class="focus-group">
+          {focusAreas.map(({ label, icon }) => <div class="focus-item"><HugeIcon icon={icon} size={34} class="focus-icon" />{label}</div>)}
+        </div>
+        <div class="focus-group focus-group-copy" aria-hidden="true">
+          {focusAreas.map(({ label, icon }) => <div class="focus-item"><HugeIcon icon={icon} size={34} class="focus-icon" />{label}</div>)}
+        </div>
+      </div>
     </div>
   </div>
 
