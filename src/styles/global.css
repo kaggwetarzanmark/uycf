@@ -197,18 +197,16 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 13px;
-  border: 1px solid rgba(139, 209, 95, .28);
-  border-radius: 999px;
-  background: rgba(139, 209, 95, .07);
-  color: #b8e994;
+  gap: 12px;
+  padding: 0;
+  color: #f3cf72;
   font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .07em;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.4;
   text-transform: uppercase;
 }
-.hero-kicker::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(139, 209, 95, .13); content: ""; }
+.hero-kicker::before { width: 30px; height: 2px; flex: 0 0 30px; border-radius: 2px; background: var(--yellow); box-shadow: 0 0 14px rgba(255, 181, 27, .45); content: ""; }
 .hero h1 {
   max-width: 690px;
   margin: 25px 0;
@@ -466,6 +464,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
   .nav-wrap { min-height: 72px; gap: 12px; }
   .nav-donate { display: none; }
   .hero { min-height: clamp(620px, calc(100vh - 72px), 760px); }
+  .hero-kicker { letter-spacing: .1em; }
   .hero-background { object-position: 65% top; }
   .hero-shade {
     background:
