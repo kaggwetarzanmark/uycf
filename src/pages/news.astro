@@ -1,13 +1,4 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import NewsCard from '../components/NewsCard.astro';
-import { news } from '../data/site';
 ---
-<BaseLayout title="News — UYCF" description="Sample UYCF news items; all dates and stories are placeholders pending verification.">
-  <div class="inner-page">
-    <PageHero eyebrow="News" title="What we have <span>been doing</span>" text="The items below are sample content, not verified reporting." />
-    <p class="placeholder">Sample news — all headlines, dates and descriptions are placeholders pending organizational confirmation.</p>
-    <section class="card-grid news-grid" style="margin-top:24px">{news.map((item) => <NewsCard {...item} />)}</section>
-  </div>
-</BaseLayout>
+<BaseLayout title="News — UYCF" description="Sample UYCF news items; all dates and stories are placeholders pending verification." />

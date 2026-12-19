@@ -1,22 +1,4 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import ProgramCard from '../components/ProgramCard.astro';
-import ButtonLink from '../components/ButtonLink.astro';
-import { programs } from '../data/site';
 ---
-<BaseLayout title="Programs — UYCF" description="Explore UYCF's health, skills and innovation, and advocacy programs.">
-  <div class="inner-page">
-    <PageHero eyebrow="Our Programs" title="Three ways we <em>create change</em>" text="Health, skills and advocacy connect young people with the tools and opportunities they need." />
-    <section class="card-grid">{programs.map((item) => <ProgramCard {...item} />)}</section>
-    <section class="section" style="padding-left:0;padding-right:0;">
-      <h2>Work in communities</h2>
-      <div class="content-grid">
-        <div class="initiative"><h3>Free Youth Skilling</h3><p>Practical skills training at no cost, helping young people prepare for work and self-reliance.</p></div>
-        <div class="initiative"><h3>Outreach to Vulnerable Children</h3><p>Support and care for children who need help, with work alongside their communities.</p></div>
-        <div class="initiative"><h3>Community-Based Initiatives</h3><p>Local people and communities finding solutions to challenges together.</p></div>
-        <ButtonLink href="/get-involved/" variant="amber">Get Involved</ButtonLink>
-      </div>
-    </section>
-  </div>
-</BaseLayout>
+<BaseLayout title="Programs — UYCF" description="Explore UYCF's health, skills and innovation, and advocacy programs." />
