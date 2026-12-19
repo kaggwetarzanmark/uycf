@@ -10,17 +10,30 @@ const { icon, size = 24, class: className } = Astro.props;
 ---
 <svg class:list={['huge-icon', className]} viewBox="0 0 24 24" width={size} height={size} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   {icon.map(([element, attributes]) => {
-    if (element !== 'path' || typeof attributes.d !== 'string') {
-      throw new Error('Unsupported Hugeicons SVG data');
+    if (element === 'path' && typeof attributes.d === 'string') {
+      return <path
+        d={attributes.d}
+        fill={attributes.fill}
+        stroke={attributes.stroke ?? 'currentColor'}
+        stroke-width={attributes.strokeWidth}
+        stroke-linecap={attributes.strokeLinecap}
+        stroke-linejoin={attributes.strokeLinejoin}
+      />;
     }
 
-    return <path
-      d={attributes.d}
-      fill={attributes.fill}
-      stroke={attributes.stroke ?? 'currentColor'}
-      stroke-width={attributes.strokeWidth}
-      stroke-linecap={attributes.strokeLinecap}
-      stroke-linejoin={attributes.strokeLinejoin}
-    />;
+    if (element === 'circle' && attributes.cx !== undefined && attributes.cy !== undefined && attributes.r !== undefined) {
+      return <circle
+        cx={attributes.cx}
+        cy={attributes.cy}
+        r={attributes.r}
+        fill={attributes.fill}
+        stroke={attributes.stroke ?? 'currentColor'}
+        stroke-width={attributes.strokeWidth}
+        stroke-linecap={attributes.strokeLinecap}
+        stroke-linejoin={attributes.strokeLinejoin}
+      />;
+    }
+
+    throw new Error('Unsupported Hugeicons SVG data');
   })}
 </svg>

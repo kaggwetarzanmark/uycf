@@ -12,6 +12,7 @@ import {
   ArrowUpRight01Icon,
   SealIcon,
   SparklesIcon,
+  UserIcon,
 } from '@hugeicons/core-free-icons';
 import { programs, impactMetrics, news } from '../data/site';
 const focusAreas = [
@@ -35,7 +36,12 @@ const focusAreas = [
           <ButtonLink href="/programs/" variant="outline">Explore our work</ButtonLink>
         </div>
         <div class="hero-proof">
-          <span class="proof-seal" aria-hidden="true"><HugeIcon icon={SealIcon} size={28} /></span>
+          <div class="proof-people" aria-hidden="true">
+            <span class="proof-avatar proof-avatar-blue"><HugeIcon icon={UserIcon} size={16} /></span>
+            <span class="proof-avatar proof-avatar-green"><HugeIcon icon={UserIcon} size={16} /></span>
+            <span class="proof-avatar proof-avatar-yellow"><HugeIcon icon={UserIcon} size={16} /></span>
+            <span class="proof-seal"><HugeIcon icon={SealIcon} size={15} /></span>
+          </div>
           <span>Youth-led change, stronger Ugandan communities</span>
         </div>
       </div>
