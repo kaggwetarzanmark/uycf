@@ -73,7 +73,10 @@ const focusAreas = [
   <section class="section programs" id="programs">
     <div class="container">
       <div class="section-intro">
-        <h2>Three ways we<br />create change.</h2>
+        <div>
+          <span class="eyebrow">Our programs</span>
+          <h2>Three ways we<br />create change.</h2>
+        </div>
         <p>We focus on practical support and opportunities that help children and young people thrive.</p>
       </div>
       <div class="program-grid">{programs.map((item) => <ProgramCard {...item} />)}</div>
@@ -102,7 +105,7 @@ const focusAreas = [
     <div class="container">
       <div class="impact-head">
         <h2>Change we can see.</h2>
-        <span>Our impact</span>
+        <span class="eyebrow">Our impact</span>
       </div>
       <div class="metrics">{impactMetrics.map((item) => <ImpactMetric {...item} />)}</div>
       <p class="placeholder">Sample figures — confirm and update before publishing.</p>
