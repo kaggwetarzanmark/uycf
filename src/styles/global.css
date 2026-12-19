@@ -452,10 +452,32 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
   .hero-float { top: 17px; left: -12px; padding: 10px 12px; }
   .hero-float-icon { flex-basis: 42px; width: 42px; height: 42px; }
   .hero-proof { margin-top: 25px; }
-  .focus-inner { grid-template-columns: repeat(2, 1fr); }
-  .focus-item { padding: 16px 8px; font-size: .78rem; }
-  .focus-item:nth-child(3) { border-left: 0; }
-  .focus-item:nth-child(n+3) { border-top: 1px solid rgba(15, 35, 55, .16); }
+  .focus-strip { overflow: hidden; }
+  .focus-inner {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 12px;
+    scroll-padding-inline: 18px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .focus-inner::-webkit-scrollbar { display: none; }
+  .focus-item {
+    flex: 0 0 220px;
+    min-height: 84px;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(15, 35, 55, .16);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .32);
+    font-size: .84rem;
+    text-align: left;
+    scroll-snap-align: start;
+  }
   .section { padding: 75px 0; }
   .about-grid, .work-grid, .work-section, .contact-grid, .contact-cta { grid-template-columns: 1fr; gap: 28px; }
   .program-grid, .card-grid, .involved-grid, .involvement-grid, .news-grid { grid-template-columns: 1fr; }
