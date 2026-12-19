@@ -391,7 +391,7 @@ h2 { font-size: clamp(2rem, 4vw, 3.15rem); margin-bottom: 18px; }
 @media (max-width: 1000px) {
   .nav-menu { margin-left: auto; }
   .nav-menu summary { display: block; }
-  .menu-toggle {
+  .nav-menu summary.menu-toggle {
     display: grid;
     place-items: center;
     width: 56px;
