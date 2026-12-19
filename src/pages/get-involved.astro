@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CallToAction from '../components/CallToAction.astro';
+---
+<BaseLayout title="Get Involved — UYCF" description="Learn about volunteering and partnership opportunities with UYCF.">
+  <div class="inner-page">
+    <PageHero eyebrow="Get Involved" title="There is a place <em>for you</em>" text="Find a way to contribute time, skills or support to UYCF's work." />
+    <section class="involvement-grid">
+      <article class="involvement blue"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="/contact/">Ask about volunteering →</a></article>
+      <article class="involvement green"><h3>Partner</h3><p>Work with us to reach more communities.</p><a href="/contact/">Ask about partnership →</a></article>
+      <article class="involvement amber"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="/contact/">Contact UYCF →</a></article>
+    </section>
+  </div>
+</BaseLayout>

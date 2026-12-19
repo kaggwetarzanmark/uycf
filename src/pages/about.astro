@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import CallToAction from '../components/CallToAction.astro';
+---
+<BaseLayout title="About UYCF — Uganda Youth & Children Foundation" description="Learn about UYCF's youth-led work for the rights and wellbeing of children and young people.">
+  <div class="inner-page">
+    <PageHero eyebrow="About Us" title="Young people <span>leading change</span>" text="UYCF is a youth-led, non-profit organisation advancing the rights, wellbeing, participation and empowerment of children and youth." />
+    <section class="content-grid">
+      <div class="info-card"><h2>Who we are</h2><p>We work to bridge the gap between young people, communities and institutions for inclusive and sustainable development.</p><h2>How we work</h2><p>Our approach connects health, skills, advocacy and community participation, with children and young people at the centre.</p></div>
+      <img src="/assets/aaed33f3c7fab84b3fc336e687cc5c25.jpg" alt="Young people practicing vocational skills" width="1200" height="800" />
+    </section>
+  </div>
+  <CallToAction />
+</BaseLayout>

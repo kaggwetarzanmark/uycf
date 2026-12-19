@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout title="Contact — UYCF" description="Contact UYCF by email. No online form or submission service is used.">
+  <div class="inner-page">
+    <PageHero eyebrow="Contact" title="Let's <span>talk</span>" text="Use the email link below to contact UYCF directly." />
+    <section class="content-grid">
+      <div class="info-card">
+        <h2>Email</h2>
+        <p><a href="mailto:info@uycf.org.ug">info@uycf.org.ug</a></p>
+        <p><strong>Kampala, Uganda</strong></p>
+        <p><small>Email address shown from the supplied mockup and pending final organizational verification.</small></p>
+      </div>
+      <div class="info-card">
+        <h2>Donations and support</h2>
+        <p>For questions about donations or support, contact UYCF by email. This website does not process payments or collect donation details.</p>
+        <a class="button button-amber" href="mailto:info@uycf.org.ug?subject=Donation%20or%20support%20enquiry">Email UYCF</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

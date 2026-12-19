@@ -1,0 +1,8 @@
+---
+interface Props { title: string; text: string; accent: string; icon: string }
+const { title, text, accent, icon } = Astro.props;
+---
+<article class="card program-card">
+  <span class:list={['program-icon', accent]} aria-hidden="true">{icon}</span>
+  <h3>{title}</h3><p>{text}</p>
+</article>

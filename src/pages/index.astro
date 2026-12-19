@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import ProgramCard from '../components/ProgramCard.astro';
+import ImpactMetric from '../components/ImpactMetric.astro';
+import NewsCard from '../components/NewsCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { programs, impactMetrics, news } from '../data/site';
+---
+<BaseLayout title="UYCF — Our Voice, Our Rights, Our Future" description="A youth-led organisation advancing the rights, wellbeing, participation and empowerment of children and youth in Uganda.">
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker">Uganda Youth &amp; Children Foundation</span>
+          <h1>Our Voice.<br /><span class="blue">Our Rights.</span><br /><span class="green">Our Future.</span></h1>
+          <p class="hero-copy">Every young person deserves the chance to be healthy, build their skills and shape the future of their community. We help make that possible.</p>
+          <div class="hero-actions">
+            <ButtonLink href="/get-involved/" variant="amber">Be part of the change <span aria-hidden="true">↗</span></ButtonLink>
+            <ButtonLink href="/programs/" variant="outline">Explore our work</ButtonLink>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>Youth-led action for stronger communities in Uganda</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-image-wrap">
+            <img class="hero-image" src="/assets/uganda-sewing-training.jpg" alt="Ugandan woman working at a sewing machine" width="1024" height="683" fetchpriority="high" />
+            <figcaption class="image-caption"><strong>Opportunity starts with being heard.</strong> Creating space for young people to learn, lead and thrive.</figcaption>
+          </figure>
+          <div class="hero-float"><span class="hero-float-icon" aria-hidden="true">✳</span><span><strong>Young people first</strong><small>Voice · Skills · Opportunity</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="focus-strip" aria-label="Our areas of focus">
+    <div class="container focus-inner">
+      <div class="focus-item"><span aria-hidden="true">✳</span>Health</div>
+      <div class="focus-item"><span aria-hidden="true">♡</span>Child &amp; Youth Rights</div>
+      <div class="focus-item"><span aria-hidden="true">⌘</span>Technology Empowerment</div>
+      <div class="focus-item"><span aria-hidden="true">◎</span>Policy Inclusion</div>
+    </div>
+  </div>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div><span class="eyebrow">About us</span><h2>Young people leading change.</h2></div>
+      <div class="about-copy">
+        <p>Uganda Youth &amp; Children Foundation (UYCF) is a youth-led, non-profit organisation advancing the rights, wellbeing, participation and empowerment of children and youth.</p>
+        <p>We work to bridge the gap between young people, communities and institutions for inclusive and sustainable development.</p>
+        <a class="text-link" href="/about/">Get to know us <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section programs" id="programs">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">What drives us</span>
+        <h2>Three ways we create change.</h2>
+        <p>We focus on practical support and opportunities that help children and young people thrive.</p>
+      </div>
+      <div class="program-grid">{programs.map((item) => <ProgramCard {...item} />)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container work-grid">
+      <div>
+        <span class="eyebrow">Our work in communities</span>
+        <h2>Where our work meets people.</h2>
+        <div class="work-list">
+          <article class="work-item"><h3>Free Youth Skilling</h3><p>Practical skills training at no cost, helping young people prepare for work and self-reliance.</p></article>
+          <article class="work-item"><h3>Outreach to Vulnerable Children</h3><p>We go to children who need care and support, and work with their communities to help them.</p></article>
+          <article class="work-item"><h3>Community-Based Initiatives</h3><p>We work alongside local people to find solutions to the challenges they face.</p></article>
+        </div>
+      </div>
+      <div>
+        <img class="work-image" src="/assets/uganda-girls-school.jpg" alt="Ugandan student at a computer workstation" width="768" height="1024" loading="lazy" />
+        <p class="work-image-note">Real skills. Practical opportunities. Stronger communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="container">
+      <div class="impact-panel">
+        <span class="eyebrow" style="color:#d9f4ff">Our impact</span>
+        <h2>Change we can see.</h2>
+        <div class="metrics">{impactMetrics.map((item) => <ImpactMetric {...item} />)}</div>
+        <p class="placeholder">Sample figures — please confirm and update these figures before publishing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="stories">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow">Our community</span>
+        <h2>Voices from our community.</h2>
+        <p>Every training session, outreach and shared idea is part of a bigger story of opportunity and change.</p>
+      </div>
+      <div class="gallery-grid">
+        <a class="gallery-main" href="/gallery/" aria-label="View UYCF community gallery">
+          <img src="/assets/uganda-digital-learning.jpg" alt="Ugandan students using computers in a school lab" width="768" height="1024" loading="lazy" />
+          <span class="gallery-caption">Digital skills and learning</span>
+        </a>
+        <a class="gallery-side" href="/gallery/" aria-label="Explore the UYCF skills gallery">
+          <img src="/assets/uganda-girls-school.jpg" alt="Ugandan student at a computer workstation" width="768" height="1024" loading="lazy" />
+          <span class="gallery-caption">Young people building practical skills</span>
+        </a>
+      </div>
+      <a class="gallery-link" href="/gallery/">View our work <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section involved" id="get-involved">
+    <div class="container">
+      <span class="eyebrow">Be part of the change</span>
+      <h2>There is a place for you.</h2>
+      <p style="color:var(--muted);max-width:590px">Your time, skills and support can help create meaningful opportunities for children and young people.</p>
+      <div class="involved-grid">
+        <article class="involved-card"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="/get-involved/">Explore volunteering ↗</a></article>
+        <article class="involved-card"><h3>Partner</h3><p>Work with us to reach more communities and create lasting impact.</p><a href="/get-involved/">Explore partnership ↗</a></article>
+        <article class="involved-card"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="/contact/">Contact us about support ↗</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section news" id="news">
+    <div class="container">
+      <div class="news-head">
+        <div><span class="eyebrow">News &amp; updates</span><h2>What we have been doing.</h2><p>Updates from outreach, training sessions and community events.</p></div>
+        <ButtonLink href="/news/" variant="outline">Read all news ↗</ButtonLink>
+      </div>
+      <div class="news-grid">{news.map((item) => <NewsCard {...item} />)}</div>
+    </div>
+  </section>
+  <CallToAction />
+</BaseLayout>

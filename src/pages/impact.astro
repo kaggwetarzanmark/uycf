@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ImpactMetric from '../components/ImpactMetric.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { impactMetrics } from '../data/site';
+---
+<BaseLayout title="Impact — UYCF" description="UYCF impact information, with clearly identified sample figures pending verification.">
+  <div class="inner-page">
+    <PageHero eyebrow="Our Impact" title="Change we <span>can see</span>" text="UYCF's work is intended to reach young people, children and communities through practical, locally relevant action." />
+    <section class="impact-panel">
+      <h2>Program figures</h2>
+      <div class="metrics">{impactMetrics.map((item) => <ImpactMetric {...item} />)}</div>
+      <p class="placeholder">Sample figures — pending organizational verification. These values are illustrative and not confirmed impact reporting.</p>
+    </section>
+  </div>
+  <CallToAction />
+</BaseLayout>

@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<BaseLayout title="Gallery — UYCF" description="Photographs of Ugandan students learning sewing and digital skills.">
+  <div class="inner-page">
+    <PageHero eyebrow="Gallery" title="Voices from our <em>community</em>" text="Photos of Ugandan learners in sewing and technology learning settings." />
+    <section class="gallery gallery-grid gallery-page">
+      <figure><img src="/assets/uganda-digital-learning.jpg" alt="Ugandan students using computers in a school lab" width="768" height="1024" /><figcaption>Digital learning in Uganda</figcaption></figure>
+      <figure><img src="/assets/uganda-girls-school.jpg" alt="Ugandan student at a computer workstation" width="768" height="1024" /><figcaption>Students building technology skills</figcaption></figure>
+    </section>
+  </div>
+</BaseLayout>

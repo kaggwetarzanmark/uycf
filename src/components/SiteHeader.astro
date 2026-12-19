@@ -1,0 +1,33 @@
+---
+const links = [
+  ['/', 'Home'], ['/about/', 'About'], ['/programs/', 'Programs'], ['/impact/', 'Impact'],
+  ['/get-involved/', 'Get Involved'], ['/news/', 'News'], ['/gallery/', 'Gallery'], ['/contact/', 'Contact']
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="UYCF home">
+      <span class="brand-mark"><img src="/assets/1a90b9258454ca293a1877d7f30777d6.png" alt="" width="40" height="41" /></span>
+      <span>UYCF<small>UGANDA YOUTH &amp; CHILDREN FOUNDATION</small></span>
+    </a>
+    <details class="nav-menu" open>
+      <summary class="menu-toggle" aria-label="Toggle primary navigation"><span aria-hidden="true">☰</span></summary>
+      <nav class="nav-links" aria-label="Primary navigation">
+        {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </details>
+    <a class="btn btn-yellow nav-donate" href="/contact/">Donate <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<script>
+  const navMenu = document.querySelector<HTMLDetailsElement>('.nav-menu');
+  const compactNavigation = window.matchMedia('(max-width: 1000px)');
+  const syncNavigation = () => {
+    if (navMenu) navMenu.open = !compactNavigation.matches;
+  };
+
+  syncNavigation();
+  compactNavigation.addEventListener('change', syncNavigation);
+</script>
