@@ -216,8 +216,8 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
 .hero h1 .green { color: var(--green); }
 .hero-heading-dot {
   display: inline-block;
-  width: .11em;
-  aspect-ratio: 1;
+  width: .18em;
+  height: .18em;
   margin-left: .14em;
   border-radius: 50%;
   vertical-align: .16em;
