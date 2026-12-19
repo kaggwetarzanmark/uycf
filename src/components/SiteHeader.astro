@@ -3,15 +3,21 @@ import HugeIcon from './HugeIcon.astro';
 import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
 
 const links = [
-  ['/', 'Home'], ['/about/', 'About'], ['/programs/', 'Programs'], ['/impact/', 'Impact'],
-  ['/get-involved/', 'Get Involved'], ['/news/', 'News'], ['/gallery/', 'Gallery'], ['/contact/', 'Contact']
+  ['about', 'About'], ['programs', 'Programs'], ['work', 'Our work'],
+  ['stories', 'Stories'], ['news', 'News'], ['contact', 'Contact']
 ];
-const path = Astro.url.pathname;
+const isHome = Astro.url.pathname === '/';
+const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
 ---
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="/" aria-label="UYCF home">
-      <span class="brand-mark"><img src="/assets/1a90b9258454ca293a1877d7f30777d6.png" alt="" width="40" height="41" /></span>
+    <a class="brand" href={sectionHref('home')} aria-label="UYCF home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" />
+        </svg>
+      </span>
       <span>UYCF<small>UGANDA YOUTH &amp; CHILDREN FOUNDATION</small></span>
     </a>
     <details class="nav-menu" open>
@@ -20,10 +26,10 @@ const path = Astro.url.pathname;
         <HugeIcon icon={Cancel01Icon} size={36} class="menu-icon menu-close-icon" />
       </summary>
       <nav class="nav-links" aria-label="Primary navigation">
-        {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+        {links.map(([id, label]) => <a href={sectionHref(id)}>{label}</a>)}
       </nav>
     </details>
-    <a class="btn btn-yellow nav-donate" href="/contact/">Donate <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
+    <a class="btn btn-yellow nav-donate" href={sectionHref('get-involved')}>Donate <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
   </div>
 </header>
 
@@ -35,6 +41,11 @@ const path = Astro.url.pathname;
   };
 
   syncNavigation();
+  navMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (navMenu && compactNavigation.matches) navMenu.open = false;
+    });
+  });
   compactNavigation.addEventListener('change', syncNavigation);
   document.addEventListener('pointerdown', (event) => {
     if (navMenu?.open && compactNavigation.matches && event.target instanceof Node && !navMenu.contains(event.target)) {

@@ -1,32 +1,43 @@
 ---
 import HugeIcon from './HugeIcon.astro';
 import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
+
+const isHome = Astro.url.pathname === '/';
+const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
 ---
 <footer class="site-footer">
   <div class="container">
     <div class="footer-shell">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="UYCF home">
-          <span class="brand-mark"><img src="/assets/1a90b9258454ca293a1877d7f30777d6.png" alt="" width="36" height="36" /></span>
+        <a class="brand" href={sectionHref('home')} aria-label="UYCF home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18" />
+            </svg>
+          </span>
           <span>UYCF<small>UGANDA YOUTH &amp; CHILDREN FOUNDATION</small></span>
         </a>
-        <p>Partnering for inclusive and sustainable development through youth voices and youth action.</p>
+        <p>Partnering for inclusive and sustainable development.</p>
       </div>
       <nav class="footer-col" aria-label="Quick links">
         <h3>Quick links</h3>
-        <a href="/">Home</a><a href="/about/">About</a><a href="/programs/">Programs</a>
-        <a href="/impact/">Impact</a><a href="/get-involved/">Get Involved</a>
+        <a href={sectionHref('home')}>Home</a>
+        <a href={sectionHref('about')}>About</a>
+        <a href={sectionHref('programs')}>Programs</a>
+        <a href={sectionHref('get-involved')}>Get involved</a>
       </nav>
-      <nav class="footer-col" aria-label="Explore">
-        <h3>Explore</h3>
-        <a href="/news/">News</a><a href="/gallery/">Gallery</a><a href="/contact/">Contact</a>
-        <a href="/programs/">Health &amp; Wellbeing</a>
+      <nav class="footer-col" aria-label="Our programs">
+        <h3>Our programs</h3>
+        <a href={sectionHref('programs')}>Health &amp; Wellbeing</a>
+        <a href={sectionHref('programs')}>Tech, Skills &amp; Innovation</a>
+        <a href={sectionHref('programs')}>Advocacy, Inclusion &amp; Policy</a>
       </nav>
       <div class="footer-col">
         <h3>Contact</h3>
         <a href="mailto:info@uycf.org.ug">info@uycf.org.ug</a>
         <p>Kampala, Uganda</p>
-        <a href="/contact/">Support UYCF <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a>
+        <a href={sectionHref('contact')}>Get in touch <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a>
       </div>
     </div>
     <details class="photo-credits">
@@ -37,6 +48,6 @@ import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
         <li><a href="https://www.flickr.com/photos/32348003@N02/5348562559" target="_blank" rel="noreferrer">“CFSU_Nov2010_KyeizoobaGirls_Bushenyi (48)”</a> by IICD, licensed under <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.</li>
       </ul>
     </details>
-    <p class="copyright">© 2026 Uganda Youth &amp; Children Foundation. All rights reserved.</p>
+    <p class="copyright"><span>© 2026 Uganda Youth &amp; Children Foundation. All rights reserved.</span><span>Our Voice. Our Rights. Our Future.</span></p>
   </div>
 </footer>

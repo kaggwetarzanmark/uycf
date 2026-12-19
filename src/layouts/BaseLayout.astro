@@ -11,10 +11,10 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#061A36" />
+    <meta name="theme-color" content="#071b35" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={['site-body', { 'home-page': Astro.url.pathname === '/' }]}>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <SiteHeader />
     <main id="main-content"><slot /></main>

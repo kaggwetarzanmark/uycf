@@ -1,19 +1,20 @@
 ---
+import ButtonLink from './ButtonLink.astro';
 import HugeIcon from './HugeIcon.astro';
-import { ArrowRight01Icon, ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
 ---
-<section class="section contact">
-  <div class="container contact-grid">
-    <div>
-      <span class="eyebrow">Contact</span>
+<section class="contact-cta" id="contact">
+  <div class="container contact-cta-inner">
+    <div class="contact-cta-copy">
+      <span class="contact-label">Contact</span>
       <h2>Let’s talk.</h2>
       <p>Have a question, an idea or would like to work with us? We would love to hear from you.</p>
-      <a class="btn btn-yellow" href="mailto:info@uycf.org.ug">Email UYCF <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
+      <ButtonLink href="mailto:info@uycf.org.ug" variant="dark">Email UYCF <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></ButtonLink>
     </div>
     <div class="contact-details">
       <div class="contact-detail"><span>Email</span><strong><a href="mailto:info@uycf.org.ug">info@uycf.org.ug</a></strong></div>
       <div class="contact-detail"><span>Location</span><strong>Kampala, Uganda</strong></div>
-      <a href="/contact/">Contact page <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></a>
+      <div class="contact-detail"><span>Interested in working together?</span><strong>Get in touch and let’s make a difference.</strong></div>
     </div>
   </div>
 </section>

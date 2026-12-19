@@ -1,7 +1,7 @@
 import { ComputerIcon, HealthIcon, Megaphone01Icon } from '@hugeicons/core-free-icons';
 
 export const programs = [
-  { title: 'Health', text: 'We promote health, mental wellbeing and youth-friendly health services, including sexual and reproductive health and rights.', accent: 'blue', icon: HealthIcon },
+  { title: 'Health & Wellbeing', text: 'We promote health, mental wellbeing and youth-friendly health services, including sexual and reproductive health and rights.', accent: 'blue', icon: HealthIcon },
   { title: 'Tech, Skills & Innovation', text: 'We build digital, vocational and innovation skills for youth employment and sustainable development.', accent: 'green', icon: ComputerIcon },
   { title: 'Advocacy, Inclusion & Policy', text: 'We champion youth rights, inclusion and participation in policy and development.', accent: 'amber', icon: Megaphone01Icon }
 ];

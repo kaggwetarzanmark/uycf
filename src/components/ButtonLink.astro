@@ -1,5 +1,5 @@
 ---
-interface Props { href: string; variant?: 'green' | 'amber' | 'outline' | 'text'; }
+interface Props { href: string; variant?: 'green' | 'amber' | 'outline' | 'text' | 'dark'; }
 const { href, variant = 'green' } = Astro.props;
 ---
 <a class:list={['button', `button-${variant}`]} href={href}><slot /></a>
