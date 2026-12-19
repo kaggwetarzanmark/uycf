@@ -214,6 +214,17 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
 }
 .hero h1 .blue { color: var(--blue); }
 .hero h1 .green { color: var(--green); }
+.hero-heading-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: .1em;
+  margin-left: .18em;
+  vertical-align: .18em;
+}
+.hero-heading-dots span { display: block; width: .11em; aspect-ratio: 1; border-radius: 50%; }
+.hero-heading-dots span:nth-child(1) { background: var(--blue); }
+.hero-heading-dots span:nth-child(2) { background: var(--green); }
+.hero-heading-dots span:nth-child(3) { background: var(--yellow); }
 .hero-copy { max-width: 540px; margin-bottom: 0; color: #d3deea; font-size: 1.22rem; line-height: 1.7; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .hero-proof {
