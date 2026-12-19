@@ -1,7 +1,7 @@
 export const programs = [
-  { title: 'Health', text: 'We promote health, mental wellbeing and youth-friendly health services, including sexual and reproductive health and rights.', accent: 'blue', icon: '＋' },
-  { title: 'Tech, Skills & Innovation', text: 'We build digital, vocational and innovation skills for youth employment and sustainable development.', accent: 'green', icon: '⌘' },
-  { title: 'Advocacy, Inclusion & Policy', text: 'We champion youth rights, inclusion and participation in policy and development.', accent: 'amber', icon: '◎' }
+  { title: 'Health', text: 'We promote health, mental wellbeing and youth-friendly health services, including sexual and reproductive health and rights.', accent: 'blue', icon: 'health' },
+  { title: 'Tech, Skills & Innovation', text: 'We build digital, vocational and innovation skills for youth employment and sustainable development.', accent: 'green', icon: 'skills' },
+  { title: 'Advocacy, Inclusion & Policy', text: 'We champion youth rights, inclusion and participation in policy and development.', accent: 'amber', icon: 'advocacy' }
 ];
 export const impactMetrics = [
   { value: '45+', label: 'young people skilled' },

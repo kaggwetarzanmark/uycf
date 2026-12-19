@@ -12,7 +12,9 @@ const path = Astro.url.pathname;
       <span>UYCF<small>UGANDA YOUTH &amp; CHILDREN FOUNDATION</small></span>
     </a>
     <details class="nav-menu" open>
-      <summary class="menu-toggle" aria-label="Toggle primary navigation"><span aria-hidden="true">☰</span></summary>
+      <summary class="menu-toggle" aria-label="Toggle primary navigation" title="Toggle primary navigation">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </summary>
       <nav class="nav-links" aria-label="Primary navigation">
         {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
       </nav>
@@ -30,4 +32,15 @@ const path = Astro.url.pathname;
 
   syncNavigation();
   compactNavigation.addEventListener('change', syncNavigation);
+  document.addEventListener('pointerdown', (event) => {
+    if (navMenu?.open && compactNavigation.matches && event.target instanceof Node && !navMenu.contains(event.target)) {
+      navMenu.open = false;
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navMenu?.open && compactNavigation.matches) {
+      navMenu.open = false;
+      navMenu.querySelector('summary')?.focus();
+    }
+  });
 </script>
