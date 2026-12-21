@@ -30,8 +30,8 @@ const focusAreas = [
         <h1>Our Voice<span class="hero-heading-dot blue-dot" aria-hidden="true"></span><br /><span class="blue">Our Rights<span class="hero-heading-dot green-dot" aria-hidden="true"></span></span><br /><span class="green">Our Future<span class="hero-heading-dot yellow-dot" aria-hidden="true"></span></span></h1>
         <p class="hero-copy">Every young person deserves the chance to be healthy, build their skills and shape the future of their community. We help make that possible.</p>
         <div class="hero-actions">
-          <ButtonLink href="#get-involved" variant="amber">Be part of the change <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
-          <ButtonLink href="#programs" variant="outline">Explore our work</ButtonLink>
+          <ButtonLink href="/get-involved/" variant="amber">Be part of the change <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
+          <ButtonLink href="/work/" variant="outline">Explore our work</ButtonLink>
         </div>
         <div class="hero-proof">
           <div class="proof-people" aria-hidden="true">
@@ -124,15 +124,15 @@ const focusAreas = [
           <h2>Voices from our community.</h2>
           <p>Every training session, outreach and shared idea is part of a bigger story of opportunity and change.</p>
         </div>
-        <a class="button button-outline" href="#work">View our work <HugeIcon icon={ArrowRight01Icon} size={16} class="inline-icon" /></a>
+        <a class="button button-outline" href="/work/">View our work <HugeIcon icon={ArrowRight01Icon} size={16} class="inline-icon" /></a>
       </div>
       <div class="stories-grid">
-        <a class="story-photo story-photo-main" href="#work" aria-label="See UYCF work in communities">
+        <a class="story-photo story-photo-main" href="/stories/" aria-label="See UYCF work in communities">
           <img src="/assets/uganda-digital-learning.jpg" alt="Ugandan students using computers in a school lab" width="768" height="1024" loading="lazy" />
           <span class="gallery-caption">Community photo — learning together</span>
         </a>
         <div class="story-side">
-          <a class="story-photo story-photo-side" href="#work" aria-label="See practical youth skills training">
+          <a class="story-photo story-photo-side" href="/stories/" aria-label="See practical youth skills training">
             <img src="/assets/uganda-girls-school.jpg" alt="Ugandan students building practical skills together" width="768" height="1024" loading="lazy" />
             <span class="gallery-caption">Young people building practical skills</span>
           </a>
@@ -148,9 +148,9 @@ const focusAreas = [
       <h2>There is a place for you.</h2>
       <p style="color:var(--muted);max-width:590px">Your time, skills and support can help create meaningful opportunities for children and young people.</p>
       <div class="involved-grid">
-        <article class="involved-card"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="#contact">Explore volunteering <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
-        <article class="involved-card"><h3>Partner</h3><p>Work with us to reach more communities and create lasting impact.</p><a href="#contact">Explore partnership <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
-        <article class="involved-card"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="#contact">Contact us about support <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
+        <article class="involved-card"><h3>Volunteer</h3><p>Share your time and skills with children and young people.</p><a href="/get-involved/">Explore volunteering <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
+        <article class="involved-card"><h3>Partner</h3><p>Work with us to reach more communities and create lasting impact.</p><a href="/get-involved/">Explore partnership <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
+        <article class="involved-card"><h3>Donate</h3><p>Contact UYCF to ask about supporting youth skilling and outreach.</p><a href="/contact/">Contact us about support <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a></article>
       </div>
     </div>
   </section>
@@ -159,7 +159,7 @@ const focusAreas = [
     <div class="container">
       <div class="blog-head">
         <div><span class="eyebrow">From the blog</span><h2>Stories from our work.</h2><p>Reflections and stories from youth skilling, health and community outreach.</p></div>
-        <ButtonLink href="#blog" variant="outline">Explore the blog <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
+        <ButtonLink href="/blog/" variant="outline">Explore the blog <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
       </div>
       <div class="blog-grid">{blogPosts.map((item) => <BlogCard {...item} />)}</div>
     </div>
