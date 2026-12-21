@@ -71,8 +71,7 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
   top: 0;
   z-index: 20;
   border-bottom: 1px solid rgba(255, 255, 255, .08);
-  background: rgba(7, 27, 53, .94);
-  backdrop-filter: blur(16px);
+  background: var(--navy-footer);
 }
 .home-page .site-header {
   position: absolute;
@@ -80,8 +79,7 @@ h2 { font-size: clamp(2.4rem, 4vw, 3.25rem); margin-bottom: 18px; }
   right: 0;
   left: 0;
   border-bottom: 0;
-  background: transparent;
-  backdrop-filter: none;
+  background: var(--navy-footer);
 }
 .nav-wrap {
   position: relative;
