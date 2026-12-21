@@ -23,7 +23,9 @@
 - GET `/programs/` — Programs
 - GET `/impact/` — Impact
 - GET `/get-involved/` — Get Involved
-- GET `/news/` — News
+- GET `/blog/` — Blog
+- GET `/work/` — Our Work
+- GET `/stories/` — Stories
 - GET `/contact/` — Contact
 - GET `/gallery/` — Gallery
 
@@ -43,8 +45,8 @@
 - Font licenses: `public/fonts/LICENSES.txt`
 
 ## Verification checklist
-- Confirm all eight routes exist in `dist/`
+- Confirm all ten routes exist in `dist/`
 - Confirm navigation and donation links resolve locally
 - Confirm contact actions use `mailto:` only
-- Confirm sample impact and news values remain visibly marked as placeholders
+- Confirm sample impact and blog values remain visibly marked as placeholders
 - Confirm no remote font or image dependency is introduced

@@ -3,15 +3,13 @@ import HugeIcon from './HugeIcon.astro';
 import { ArrowUpRight01Icon, Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
 
 const links = [
-  ['about', 'About'], ['programs', 'Programs'], ['work', 'Our work'],
-  ['stories', 'Stories'], ['news', 'News'], ['contact', 'Contact']
+  ['/about/', 'About'], ['/programs/', 'Programs'], ['/work/', 'Our work'],
+  ['/stories/', 'Stories'], ['/blog/', 'Blog'], ['/contact/', 'Contact']
 ];
-const isHome = Astro.url.pathname === '/';
-const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
 ---
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href={sectionHref('home')} aria-label="UYCF home">
+    <a class="brand" href="/" aria-label="UYCF home">
       <span class="brand-mark">
         <img src="/assets/logo.png" alt="" width="56" height="58" />
       </span>
@@ -23,10 +21,10 @@ const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
         <HugeIcon icon={Cancel01Icon} size={36} class="menu-icon menu-close-icon" />
       </summary>
       <nav class="nav-links" aria-label="Primary navigation">
-        {links.map(([id, label]) => <a href={sectionHref(id)}>{label}</a>)}
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
       </nav>
     </details>
-    <a class="btn btn-yellow nav-donate" href={sectionHref('get-involved')}>Donate <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
+    <a class="btn btn-yellow nav-donate" href="/get-involved/">Donate <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></a>
   </div>
 </header>
 
