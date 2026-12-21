@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const sourceNumbers = new Map((post.sources ?? []).map((source, index) => [source.id, index + 1]));
 ---
 <BaseLayout title={`${post.title} — UYCF Blog`} description={post.text}>
   <article class="blog-article">
@@ -25,10 +26,43 @@ const { post } = Astro.props;
         <img src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} />
         <figcaption>Illustrative photo — confirm image permissions before publication.</figcaption>
       </figure>
-      <div class="blog-article-preview">
-        <span class="eyebrow">Preview content</span>
-        <p>This article page is a design preview. Full story content will be added when the blog is connected to its CMS.</p>
-      </div>
+      {post.body ? (
+        <div class="blog-article-body">
+          {post.body.map((section) => (
+            <section class="blog-body-section">
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((paragraph) => (
+                <p>
+                  {paragraph.text}
+                  {paragraph.sourceIds?.map((sourceId) => {
+                    const sourceNumber = sourceNumbers.get(sourceId);
+                    return sourceNumber && <sup><a class="blog-citation" href={`#source-${sourceId}`} aria-label={`Source ${sourceNumber}`}>[{sourceNumber}]</a></sup>;
+                  })}
+                </p>
+              ))}
+            </section>
+          ))}
+          <section class="blog-sources" aria-labelledby="blog-sources-title">
+            <h2 id="blog-sources-title">Sources and further reading</h2>
+            <ol>
+              {post.sources?.map((source) => {
+                const sourceNumber = sourceNumbers.get(source.id);
+                return (
+                  <li id={`source-${source.id}`}>
+                    <span class="blog-source-number">[{sourceNumber}]</span>
+                    <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </div>
+      ) : (
+        <div class="blog-article-preview">
+          <span class="eyebrow">Preview content</span>
+          <p>This article page is a design preview. Full story content will be added when the blog is connected to its CMS.</p>
+        </div>
+      )}
       <div class="blog-article-more">
         <div>
           <span class="eyebrow">Keep exploring</span>
