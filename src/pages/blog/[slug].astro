@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPosts } from '../../data/site';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+---
+<BaseLayout title={`${post.title} — UYCF Blog`} description={post.text}>
+  <article class="blog-article">
+    <div class="container blog-article-inner">
+      <a class="blog-back-link" href="/blog/">Back to all stories</a>
+      <header class="blog-article-header">
+        <div class="blog-card-meta"><span>{post.category}</span><time>{post.date}</time></div>
+        <h1>{post.title}</h1>
+        <p>{post.text}</p>
+        <span class="blog-sample-label">Sample story preview</span>
+      </header>
+      <figure class="blog-article-figure">
+        <img src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} />
+        <figcaption>Illustrative photo — confirm image permissions before publication.</figcaption>
+      </figure>
+      <div class="blog-article-preview">
+        <span class="eyebrow">Preview content</span>
+        <p>This article page is a design preview. Full story content will be added when the blog is connected to its CMS.</p>
+      </div>
+      <div class="blog-article-more">
+        <div>
+          <span class="eyebrow">Keep exploring</span>
+          <h2>More stories are on the way.</h2>
+        </div>
+        <a class="button button-green" href="/blog/">Browse all stories</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

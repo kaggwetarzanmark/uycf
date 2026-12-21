@@ -24,6 +24,7 @@
 - GET `/impact/` — Impact
 - GET `/get-involved/` — Get Involved
 - GET `/blog/` — Blog
+- GET `/blog/{slug}/` — Blog story detail
 - GET `/work/` — Our Work
 - GET `/stories/` — Stories
 - GET `/contact/` — Contact
@@ -45,7 +46,7 @@
 - Font licenses: `public/fonts/LICENSES.txt`
 
 ## Verification checklist
-- Confirm all ten routes exist in `dist/`
+- Confirm all ten top-level routes and each generated blog story route exist in `dist/`
 - Confirm navigation and donation links resolve locally
 - Confirm contact actions use `mailto:` only
 - Confirm sample impact and blog values remain visibly marked as placeholders

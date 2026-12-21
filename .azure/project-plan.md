@@ -57,7 +57,7 @@ Use Astro file-based routing for the pages, a shared base layout for document me
 | `/programs/` | Shared header and footer only. |
 | `/impact/` | Shared header and footer only. |
 | `/get-involved/` | Shared header and footer only. |
-| `/blog/` | Shared header and footer only. |
+| `/blog/` | CMS-ready story listing with topic filters and search, plus static article templates. Current copy is clearly marked as sample content. |
 | `/work/` | Shared header and footer only. |
 | `/stories/` | Shared header and footer only. |
 | `/contact/` | Shared header and footer only. |
@@ -86,7 +86,7 @@ Use Astro file-based routing for the pages, a shared base layout for document me
 | Content width | Approximately `1160px`, centered |
 | Surface shape | `18px` shared card radius, with `10px` buttons and `24px` hero imagery |
 
-Create shared components such as `SiteHeader`, `SiteFooter`, `ButtonLink`, `PageHero`, `SectionHeading`, `ProgramCard`, `ImpactMetric`, `BlogCard`, `GalleryGrid`, and `CallToAction`. Use Astro props for reusable content rather than duplicating page markup. The shared header includes the local logo and navigation to independent routes; all routes except Home contain only the shared header and footer. The footer provides consistent quick links and organization/contact details from supplied copy.
+Create shared components such as `SiteHeader`, `SiteFooter`, `ButtonLink`, `PageHero`, `SectionHeading`, `ProgramCard`, `ImpactMetric`, `BlogCard`, `GalleryGrid`, and `CallToAction`. Use Astro props for reusable content rather than duplicating page markup. The shared header includes the local logo and navigation to independent routes; all routes except Home and Blog contain only the shared header and footer. The footer provides consistent quick links and organization/contact details from supplied copy.
 
 **Local media and fonts**: Use supplied images from `designsys/assets/` and locally stored Uganda photos from Creative Commons BY sources; keep attribution, source, and license links in the shared footer and avoid remote image dependencies. Bundle licensed DM Sans and Manrope font files locally; retain their license notices and verify font-face paths in the built site. Provide intrinsic dimensions or suitable aspect-ratio styling, responsive sizing, and appropriate object-fit behavior to reduce layout shift.
 

@@ -1,4 +1,111 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { blogPosts } from '../data/site';
+
+const categories = [...new Set(blogPosts.map(({ category }) => category))];
 ---
-<BaseLayout title="Blog — UYCF" description="Stories and updates from Uganda Youth & Children Foundation." />
+<BaseLayout title="Blog — UYCF" description="Stories about youth skills, wellbeing and community outreach from Uganda Youth & Children Foundation.">
+  <section class="blog-masthead">
+    <div class="container blog-masthead-inner">
+      <div class="blog-masthead-copy">
+        <span class="eyebrow">The UYCF journal</span>
+        <h1>Stories that move <span>us forward.</span></h1>
+        <p>Explore stories and reflections on youth skills, wellbeing and community-led change in Uganda.</p>
+        <div class="blog-preview-note"><span aria-hidden="true"></span> A preview with sample content while our blog is prepared for launch.</div>
+      </div>
+      <div class="blog-masthead-art" aria-hidden="true">
+        <span class="blog-art-ring"></span>
+        <span class="blog-art-dot blog-art-dot-blue"></span>
+        <span class="blog-art-dot blog-art-dot-green"></span>
+        <span class="blog-art-dot blog-art-dot-yellow"></span>
+        <span class="blog-art-word">VOICE<br />&amp; VISION</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-library" aria-labelledby="blog-library-title">
+    <div class="container">
+      <div class="blog-library-head">
+        <div>
+          <span class="eyebrow">Ideas, people, progress</span>
+          <h2 id="blog-library-title">Stories from the community.</h2>
+        </div>
+        <p class="blog-results" data-blog-results aria-live="polite">Showing {blogPosts.length} sample stories</p>
+      </div>
+
+      <div class="blog-toolbar">
+        <div class="blog-filters" role="group" aria-label="Filter stories by topic">
+          <button type="button" class="blog-filter is-active" data-blog-filter="all" aria-pressed="true">All stories</button>
+          {categories.map((category) => <button type="button" class="blog-filter" data-blog-filter={category} aria-pressed="false">{category}</button>)}
+        </div>
+        <label class="blog-search">
+          <span>Search stories</span>
+          <input id="blog-search" type="search" placeholder="Try skills or wellbeing" autocomplete="off" />
+        </label>
+      </div>
+
+      <p class="blog-content-note">Sample article titles, dates and descriptions are placeholders. Confirm all details and image permissions before publication.</p>
+
+      <div class="blog-index-grid">
+        {blogPosts.map((post, index) => <BlogCard {...post} featured={index === 0} />)}
+      </div>
+      <div class="blog-empty-state" data-blog-empty hidden>
+        <h3>No stories match that search.</h3>
+        <p>Try a different search term or clear your filters.</p>
+        <button type="button" class="button button-green" data-blog-reset>Clear filters</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+    const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
+    const searchInput = document.querySelector<HTMLInputElement>('#blog-search');
+    const emptyState = document.querySelector<HTMLElement>('[data-blog-empty]');
+    const results = document.querySelector<HTMLElement>('[data-blog-results]');
+    const resetButton = document.querySelector<HTMLButtonElement>('[data-blog-reset]');
+    let activeCategory = 'all';
+
+    const applyFilters = () => {
+      const query = searchInput?.value.trim().toLowerCase() ?? '';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const categoryMatches = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const searchMatches = (card.dataset.search ?? '').toLowerCase().includes(query);
+        const isVisible = categoryMatches && searchMatches;
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      if (emptyState) emptyState.hidden = visibleCount > 0;
+      if (results) results.textContent = `Showing ${visibleCount} of ${cards.length} stories`;
+    };
+
+    filters.forEach((filter) => {
+      filter.addEventListener('click', () => {
+        activeCategory = filter.dataset.blogFilter ?? 'all';
+        filters.forEach((button) => {
+          const isActive = button === filter;
+          button.classList.toggle('is-active', isActive);
+          button.setAttribute('aria-pressed', String(isActive));
+        });
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+    resetButton?.addEventListener('click', () => {
+      activeCategory = 'all';
+      if (searchInput) searchInput.value = '';
+      filters.forEach((button) => {
+        const isActive = button.dataset.blogFilter === 'all';
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      applyFilters();
+      searchInput?.focus();
+    });
+  </script>
+</BaseLayout>
