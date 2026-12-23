@@ -24,7 +24,7 @@ const { slug, category, date, title, text, image, imageAlt, imageWidth, imageHei
   data-category={category}
   data-search={`${category} ${title} ${text}`}
 >
-  <img src={image} alt={imageAlt} width={imageWidth} height={imageHeight} loading={featured ? 'eager' : 'lazy'} />
+  <img class="photo-treatment" src={image} alt={imageAlt} width={imageWidth} height={imageHeight} loading={featured ? 'eager' : 'lazy'} />
   <div class="blog-content">
     <div class="blog-card-meta"><span>{category}</span><time>{date}</time></div>
     <span class="blog-sample-label">Sample story preview</span>
