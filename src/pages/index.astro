@@ -27,8 +27,8 @@ const focusAreas = [
     <div class="container hero-inner">
       <div class="hero-content">
         <span class="hero-kicker">Youth leading Uganda forward</span>
-        <h1>Our Voice<span class="hero-heading-dot blue-dot" aria-hidden="true"></span><br /><span class="blue">Our Rights<span class="hero-heading-dot green-dot" aria-hidden="true"></span></span><br /><span class="green">Our Future<span class="hero-heading-dot yellow-dot" aria-hidden="true"></span></span></h1>
-        <p class="hero-copy">Every young person deserves the chance to be healthy, build their skills and shape the future of their community. We help make that possible.</p>
+        <h1>Skilling Youth.<br /><span class="blue">Driving Innovation.</span><br /><span class="green hero-final-line">Protecting Child Rights.</span></h1>
+        <p class="hero-copy">We equip young people with practical skills, nurture youth-led innovation, and champion the rights and wellbeing of every child.</p>
         <div class="hero-actions">
           <ButtonLink href="/get-involved/" variant="amber">Be part of the change <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
           <ButtonLink href="/work/" variant="outline">Explore our work</ButtonLink>
@@ -66,10 +66,10 @@ const focusAreas = [
   <section class="section" id="about">
     <div class="container about-intro">
       <span class="eyebrow">About us</span>
-      <h2>Young people <span>leading change</span>, bridging the gap between communities and institutions.</h2>
+      <h2>Advancing <span>youth participation</span> and skills for inclusive development.</h2>
       <div class="about-copy">
-        <p>Uganda Youth &amp; Children Foundation (UYCF) is a youth-led, non-profit organisation advancing the rights, wellbeing, participation and empowerment of children and youth.</p>
-        <p>We work to bridge the gap between young people, communities and institutions for inclusive and sustainable development.</p>
+        <p>UYCF is a youth-led non-profit organisation promoting the rights, wellbeing, participation, and empowerment of children and youth in Uganda.</p>
+        <p>Through youth skilling, mentorship, and community engagement, we bridge communities and institutions to deliver sustainable, youth-centred solutions.</p>
       </div>
     </div>
   </section>
@@ -159,9 +159,12 @@ const focusAreas = [
     <div class="container">
       <div class="blog-head">
         <div><span class="eyebrow">From the blog</span><h2>Stories from our work.</h2><p>Reflections and stories from youth skilling, health and community outreach.</p></div>
-        <ButtonLink href="/blog/" variant="outline">Explore the blog <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
       </div>
-      <div class="blog-grid">{blogPosts.map((item) => <BlogCard {...item} />)}</div>
+      <div class="blog-grid">{blogPosts.filter((item) => item.slug !== 'community-outreach-for-children').map((item) => <BlogCard {...item} />)}</div>
+      <div class="blog-more">
+        <div><h3>Want to read more?</h3><p>Explore more UYCF stories and updates on our blog.</p></div>
+        <ButtonLink href="/blog/" variant="outline">View all stories <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
+      </div>
     </div>
   </section>
   <CallToAction />
