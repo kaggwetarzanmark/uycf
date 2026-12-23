@@ -211,7 +211,7 @@ h2 { font-size: var(--type-heading); margin-bottom: 18px; }
   margin: 0 0 24px;
   font-size: var(--type-display);
   font-weight: 800;
-  line-height: .96;
+  line-height: 1.15;
   letter-spacing: -.06em;
 }
 .hero h1 .blue { color: var(--blue); }
@@ -609,7 +609,7 @@ h2 { font-size: var(--type-heading); margin-bottom: 18px; }
 
 @media (max-width: 760px) {
   :root {
-    --type-display: clamp(2rem, 8vw, 3rem);
+    --type-display: clamp(2.125rem, 8.5vw, 3rem);
   }
   h2 { font-size: var(--type-heading-mobile); }
   .container { width: min(var(--container), calc(100% - 36px)); }
