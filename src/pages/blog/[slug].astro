@@ -23,7 +23,7 @@ const sourceNumbers = new Map((post.sources ?? []).map((source, index) => [sourc
         <span class="blog-sample-label">Sample story preview</span>
       </header>
       <figure class="blog-article-figure">
-        <img class="photo-treatment" src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} />
+        <img src={post.image} alt={post.imageAlt} width={post.imageWidth} height={post.imageHeight} />
         <figcaption>Illustrative photo — confirm image permissions before publication.</figcaption>
       </figure>
       {post.body ? (
