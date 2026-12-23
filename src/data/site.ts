@@ -1,9 +1,9 @@
 import { ComputerIcon, HealthIcon, Megaphone01Icon } from '@hugeicons/core-free-icons';
 
 export const programs = [
-  { title: 'Health & Wellbeing', text: 'We promote health, mental wellbeing and youth-friendly health services, including sexual and reproductive health and rights.', accent: 'blue', icon: HealthIcon },
-  { title: 'Tech, Skills & Innovation', text: 'We build digital, vocational and innovation skills for youth employment and sustainable development.', accent: 'green', icon: ComputerIcon },
-  { title: 'Advocacy, Inclusion & Policy', text: 'We champion youth rights, inclusion and participation in policy and development.', accent: 'amber', icon: Megaphone01Icon }
+  { title: 'Youth Skilling', text: 'We equip young people with practical, market-ready skills in entrepreneurship, digital literacy, and vocational trades to secure employment, start businesses, and build independent, productive futures.', accent: 'blue', icon: ComputerIcon },
+  { title: 'Community Innovations and Interventions', text: 'We support youth-led innovations and community interventions that address local challenges in health, education, environment, and livelihoods through creativity, collaboration, technology, and grassroots action today.', accent: 'green', icon: Megaphone01Icon },
+  { title: 'Sustainable Development Solutions', text: 'We promote sustainable practices that protect the environment, improve community wellbeing, and create long-term economic opportunities for children, youth, families, and future generations everywhere together.', accent: 'amber', icon: HealthIcon }
 ];
 export const impactMetrics = [
   { value: '45+', label: 'young people skilled' },
