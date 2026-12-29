@@ -20,6 +20,7 @@ const focusAreas = [
   { label: 'Sustainable Development Solutions', motif: 'policy' },
   { label: 'Child and youth rights', motif: 'rights' }
 ];
+const homepageBlogPosts = blogPosts.filter((item) => item.slug !== 'community-outreach-for-children');
 ---
 <BaseLayout title="UYCF — Our Voice, Our Rights, Our Future" description="A youth-led organisation advancing the rights, wellbeing, participation and empowerment of children and youth in Uganda.">
   <section class="hero" id="home">
@@ -165,11 +166,14 @@ const focusAreas = [
     <div class="container">
       <div class="blog-head">
         <div><span class="eyebrow">From the blog</span><h2>Stories from our work.</h2><p>Reflections and stories from youth skilling, health and community outreach.</p></div>
+        <a class="blog-head-link" href="/blog/">View all stories <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a>
       </div>
-      <div class="blog-grid">{blogPosts.filter((item) => item.slug !== 'community-outreach-for-children').map((item) => <BlogCard {...item} featured={item.slug === 'from-skills-to-work-uganda-youth'} />)}</div>
-      <div class="blog-more">
-        <div><h3>Want to read more?</h3><p>Explore more UYCF stories and updates on our blog.</p></div>
-        <ButtonLink href="/blog/" variant="outline">View all stories <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
+      <div class="blog-grid">
+        <div class="blog-lead">{homepageBlogPosts.slice(0, 1).map((item) => <BlogCard {...item} featured />)}</div>
+        <div class="blog-latest">
+          <h3 class="blog-latest-heading">Latest stories</h3>
+          {homepageBlogPosts.slice(1).map((item) => <BlogCard {...item} />)}
+        </div>
       </div>
     </div>
   </section>
