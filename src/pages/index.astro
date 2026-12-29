@@ -29,7 +29,7 @@ const focusAreas = [
       <div class="hero-content">
         <span class="hero-kicker">Solutions that sustain communities</span>
         <h1>Health and Well-being.<br /><span class="blue">Innovative Skilling.</span><br /><span class="green hero-final-line">Sustainable Development Solutions.</span></h1>
-        <p class="hero-copy">We equip young people with practical skills, nurture youth-led innovation, and champion the rights and wellbeing of every child.</p>
+        <p class="hero-copy">We support children and youth to remain healthy, well, and in school, facilitate market-ready innovative skills for out-of-school youth, and foster community-led sustainable solutions that create decent work opportunities through enterprise building, advancing SDG 3, SDG 4, and SDG 8.</p>
         <div class="hero-actions">
           <ButtonLink href="/get-involved/" variant="amber">Be part of the change <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
           <ButtonLink href="/work/" variant="outline">Explore our work</ButtonLink>
@@ -166,7 +166,7 @@ const focusAreas = [
       <div class="blog-head">
         <div><span class="eyebrow">From the blog</span><h2>Stories from our work.</h2><p>Reflections and stories from youth skilling, health and community outreach.</p></div>
       </div>
-      <div class="blog-grid">{blogPosts.filter((item) => item.slug !== 'community-outreach-for-children').map((item) => <BlogCard {...item} />)}</div>
+      <div class="blog-grid">{blogPosts.filter((item) => item.slug !== 'community-outreach-for-children').map((item) => <BlogCard {...item} featured={item.slug === 'from-skills-to-work-uganda-youth'} />)}</div>
       <div class="blog-more">
         <div><h3>Want to read more?</h3><p>Explore more UYCF stories and updates on our blog.</p></div>
         <ButtonLink href="/blog/" variant="outline">View all stories <HugeIcon icon={ArrowUpRight01Icon} size={18} class="inline-icon" /></ButtonLink>
