@@ -1,4 +1,185 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonLink from '../components/ButtonLink.astro';
+import HugeIcon from '../components/HugeIcon.astro';
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
 ---
-<BaseLayout title="Contact — UYCF" description="Contact UYCF by phone or email. No online form or submission service is used." />
+<BaseLayout title="Contact — UYCF" description="Get in touch with UYCF by email or phone. We welcome questions, partnerships, and ideas for supporting children and young people.">
+  <section class="contact-page">
+    <div class="container">
+      <header class="contact-intro">
+        <div class="contact-title">
+          <span class="eyebrow">Contact UYCF</span>
+          <h1>Let’s talk about <span>what’s next.</span></h1>
+        </div>
+        <div class="contact-intro-copy">
+          <p>Have a question about our work, want to explore a partnership, or have an idea to share? We’d be glad to hear from you.</p>
+          <ButtonLink href="mailto:info@uycf.org.ug" variant="amber">Email our team <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></ButtonLink>
+        </div>
+      </header>
+
+      <section class="contact-options" aria-labelledby="contact-options-title">
+        <div class="contact-options-heading">
+          <span class="contact-section-label">Reach out directly</span>
+          <h2 id="contact-options-title">Choose what works for you.</h2>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <span class="contact-card-index">01 / EMAIL</span>
+            <h3>Send us a note</h3>
+            <p>For questions, partnerships, and general enquiries.</p>
+            <a class="contact-value" href="mailto:info@uycf.org.ug">info@uycf.org.ug <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></a>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-index">02 / PHONE</span>
+            <h3>Give us a call</h3>
+            <p>Talk with us about our work and ways to connect.</p>
+            <a class="contact-value" href="tel:0394913479">0394913479 <HugeIcon icon={ArrowRight01Icon} size={18} class="inline-icon" /></a>
+          </article>
+          <article class="contact-card contact-location">
+            <span class="contact-card-index">03 / LOCATION</span>
+            <h3>We’re in Uganda</h3>
+            <p>UYCF is based in</p>
+            <span class="contact-value">Kampala, Uganda</span>
+          </article>
+        </div>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-page {
+    padding: 88px 0 104px;
+    background:
+      radial-gradient(ellipse at 86% 7%, rgba(40, 169, 232, .12), transparent 34%),
+      var(--navy);
+  }
+
+  .contact-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+    gap: 48px;
+    align-items: end;
+    padding-bottom: 72px;
+  }
+
+  .contact-title .eyebrow { margin-bottom: 22px; }
+
+  .contact-title h1 {
+    max-width: 760px;
+    margin: 0;
+    font-size: clamp(3.2rem, 6vw, 5.25rem);
+    line-height: .98;
+    letter-spacing: -.075em;
+  }
+
+  .contact-title h1 span { color: var(--green); }
+
+  .contact-intro-copy { max-width: 440px; justify-self: end; }
+
+  .contact-intro-copy p {
+    margin: 0 0 24px;
+    color: #d3deea;
+    font-size: 1.12rem;
+    line-height: 1.7;
+  }
+
+  .contact-options {
+    padding-top: 34px;
+    border-top: 1px solid rgba(255, 255, 255, .16);
+  }
+
+  .contact-options-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 24px;
+  }
+
+  .contact-section-label,
+  .contact-card-index {
+    color: var(--green);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .contact-options-heading h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    letter-spacing: -.055em;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .contact-card {
+    display: flex;
+    min-width: 0;
+    min-height: 230px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(16, 46, 83, .88), rgba(10, 33, 64, .88));
+  }
+
+  .contact-card h3 {
+    margin: 22px 0 8px;
+    font-size: 1.45rem;
+    letter-spacing: -.045em;
+  }
+
+  .contact-card p {
+    max-width: 300px;
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .contact-value {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: var(--white);
+    font-size: 1rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  a.contact-value:hover { color: var(--green); }
+  .contact-location .contact-value { color: var(--green); }
+
+  @media (max-width: 900px) {
+    .contact-page { padding-top: 68px; }
+    .contact-intro { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
+    .contact-title h1 { max-width: 700px; }
+    .contact-intro-copy { justify-self: start; }
+  }
+
+  @media (max-width: 760px) {
+    .contact-page { padding: 52px 0 64px; }
+    .contact-intro { gap: 22px; padding-bottom: 44px; }
+    .contact-title .eyebrow { margin-bottom: 16px; }
+    .contact-title h1 { font-size: clamp(2.2rem, 9.5vw, 3.5rem); }
+    .contact-intro-copy p { font-size: 1rem; }
+    .contact-options { padding-top: 26px; }
+    .contact-options-heading { align-items: flex-start; flex-direction: column; }
+    .contact-options-heading h2 { font-size: var(--type-heading-mobile); }
+    .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+    .contact-card { min-height: 0; padding: 22px; }
+    .contact-card h3 { margin-top: 16px; }
+    .contact-card p { margin-bottom: 14px; }
+    .contact-value { min-height: 28px; }
+  }
+</style>
