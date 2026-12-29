@@ -219,6 +219,19 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   line-height: 1.15;
   letter-spacing: -.06em;
 }
+.hero h1 .hero-title-line { position: relative; display: block; padding-left: .42em; }
+.hero h1 .hero-title-line::before {
+  position: absolute;
+  top: .49em;
+  left: .04em;
+  width: .16em;
+  height: .16em;
+  border-radius: 50%;
+  background: var(--yellow);
+  content: "";
+}
+.hero h1 .hero-title-line.blue::before { background: var(--blue); }
+.hero h1 .hero-title-line.green::before { background: var(--green); }
 .hero h1 .blue { color: var(--blue); }
 .hero h1 .green { color: var(--green); }
 .hero-heading-dot {
@@ -493,6 +506,20 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
 .blog-section .blog-latest .blog-card h3 { margin: 0; color: var(--white); font-size: var(--type-subheading) !important; line-height: 1.25; }
 .blog-section .blog-latest .blog-card p,
 .blog-section .blog-latest .blog-card-link { display: none; }
+
+@media (min-width: 901px) {
+  .blog-head > div { max-width: 620px; }
+  .blog-head h2 { margin-bottom: 12px; line-height: 1.1; }
+  .blog-head p { max-width: 54ch; line-height: 1.65; }
+  .blog-section .blog-card-featured .blog-content { align-items: flex-start; padding: clamp(28px, 3.2vw, 48px); }
+  .blog-section .blog-card-featured .blog-card-meta { gap: 8px 16px; margin-bottom: 18px; font-size: .72rem; }
+  .blog-section .blog-card-featured h3 { max-width: 17ch; margin-bottom: 14px; font-size: clamp(1.8rem, 2.25vw, 2.35rem) !important; line-height: 1.14; letter-spacing: -.035em !important; }
+  .blog-section .blog-card-featured p { max-width: 42ch; font-size: 15px; line-height: 1.75; }
+  .blog-section .blog-card-featured .blog-card-link { margin-top: 22px; }
+  .blog-section .blog-latest .blog-card { align-items: center; }
+  .blog-section .blog-latest .blog-card-meta { line-height: 1.4; }
+  .blog-section .blog-latest .blog-card h3 { max-width: 24ch; font-size: clamp(1.05rem, 1.2vw, 1.25rem) !important; line-height: 1.35; letter-spacing: -.015em !important; }
+}
 
 .blog-masthead {
   position: relative;
