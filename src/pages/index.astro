@@ -76,7 +76,7 @@ const homepageBlogPosts = blogPosts.filter((item) => item.slug !== 'community-ou
         </div>
         <p>We focus on practical support and opportunities that help children and young people thrive.</p>
       </div>
-      <div class="program-grid">{programs.map((item) => <ProgramCard {...item} />)}</div>
+      <div class="program-grid">{programs.map((item, index) => <ProgramCard title={item.title} text={item.text} number={index + 1} />)}</div>
     </div>
   </section>
 

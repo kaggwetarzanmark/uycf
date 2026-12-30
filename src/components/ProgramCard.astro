@@ -1,13 +1,9 @@
 ---
-import HugeIcon from './HugeIcon.astro';
-import { HealthIcon } from '@hugeicons/core-free-icons';
-
-interface Props { title: string; text: string; accent: string; icon: typeof HealthIcon }
-const { title, text, accent, icon } = Astro.props;
+interface Props { title: string; text: string; number: number }
+const { title, text, number } = Astro.props;
 ---
 <article class="card program-card">
-  <span class:list={['program-icon', accent]} aria-hidden="true">
-    <HugeIcon icon={icon} size={58} class="program-icon-svg" />
-  </span>
-  <h3>{title}</h3><p>{text}</p>
+  <span class="program-card-number">Program 0{number}</span>
+  <h3>{title}</h3>
+  <p>{text}</p>
 </article>
