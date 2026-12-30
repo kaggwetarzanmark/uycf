@@ -168,7 +168,7 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: 760px;
+  min-height: clamp(560px, 70svh, 660px);
   overflow: hidden;
   background: var(--navy);
 }
@@ -184,7 +184,7 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 27, 53, .96) 0%, rgba(7, 27, 53, .82) 48%, rgba(7, 27, 53, .35) 100%);
+  background: linear-gradient(rgba(7, 27, 53, .56), rgba(7, 27, 53, .56)), linear-gradient(0deg, rgba(7, 27, 53, .24), transparent 70%);
 }
 .hero-inner {
   display: flex;
@@ -193,9 +193,9 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   margin-inline: auto;
   min-height: inherit;
   align-items: center;
-  padding-block: 96px;
+  padding-block: 64px;
 }
-.hero-content { width: 100%; max-width: 930px; }
+.hero-content { width: 100%; max-width: 930px; margin-inline: auto; text-align: center; }
 .hero-kicker, .eyebrow {
   display: flex;
   width: fit-content;
@@ -211,14 +211,18 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   line-height: 1.4;
   text-transform: uppercase;
 }
+.hero-kicker { margin-inline: auto; }
 .hero h1 {
   max-width: 900px;
   margin: 0 0 24px;
   font-size: var(--type-display);
+  color: var(--green);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -.06em;
+  text-shadow: 0 3px 24px rgba(0, 0, 0, .35);
 }
+.hero-headline-accent { color: var(--blue); }
 .hero h1 .hero-title-line { position: relative; display: block; padding-left: .42em; }
 .hero h1 .hero-title-line::before {
   position: absolute;
@@ -245,15 +249,15 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
 .hero-heading-dot.blue-dot { background: var(--blue); }
 .hero-heading-dot.green-dot { background: var(--green); }
 .hero-heading-dot.yellow-dot { background: var(--yellow); }
-.hero-copy { max-width: 540px; margin-bottom: 0; color: #d3deea; font-size: 1.22rem; line-height: 1.7; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero-copy { max-width: 760px; margin: 0 auto; color: #d3deea; font-size: 1.22rem; line-height: 1.7; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px; }
 .hero-proof {
   display: flex;
   align-items: center;
   gap: 14px;
   width: fit-content;
   max-width: 100%;
-  margin-top: 18px;
+  margin: 18px auto 0;
   padding: 9px 15px;
   border: 1px solid rgba(255, 255, 255, .18);
   border-radius: 999px;
@@ -694,16 +698,16 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   .brand { font-size: 1.12rem; }
   .brand-mark { flex-basis: 48px; width: 48px; height: 50px; }
   .brand small { font-size: .52rem; }
-  .hero { min-height: max(660px, 78svh); }
-  .hero-background { object-position: 65% top; }
-  .hero-shade { background: linear-gradient(180deg, rgba(7, 27, 53, .5) 0%, rgba(7, 27, 53, .72) 30%, rgba(7, 27, 53, .96) 100%); }
-  .hero-inner { align-items: center; padding-block: 108px 36px; }
+  .hero { min-height: max(540px, 72svh); }
+  .hero-background { object-position: center center; }
+  .hero-shade { background: linear-gradient(180deg, rgba(7, 27, 53, .58), rgba(7, 27, 53, .68)); }
+  .hero-inner { align-items: center; padding-block: 92px 28px; }
   .hero-content { max-width: 620px; }
   .hero-kicker, .eyebrow { font-size: .68rem; letter-spacing: .06em; }
   .hero-kicker { margin-bottom: 16px; padding: 5px 12px; font-size: .58rem; letter-spacing: .045em; }
   .hero h1 { margin: 0 0 18px; }
   .hero-copy { max-width: 510px; font-size: 1.05rem; }
-  .hero-actions { align-items: flex-start; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .hero-actions { align-items: center; flex-direction: column; gap: 10px; margin-top: 24px; }
   .hero-actions .button { width: auto; min-height: 44px; gap: 7px; padding-inline: 18px; font-size: .8rem; }
   .hero-proof { margin-top: 16px; }
   .focus-item { gap: 9px; padding: 18px 16px; font-size: .9rem; }
