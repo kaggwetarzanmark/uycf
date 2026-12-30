@@ -1,9 +1,14 @@
 ---
-interface Props { title: string; text: string; number: number }
-const { title, text, number } = Astro.props;
+interface Props { title: string; text: string; image: string; imageAlt: string; number: number }
+const { title, text, image, imageAlt, number } = Astro.props;
 ---
 <article class="card program-card">
-  <span class="program-card-number">Program 0{number}</span>
-  <h3>{title}</h3>
-  <p>{text}</p>
+  <div class="program-card-image">
+    <img src={image} alt={imageAlt} loading="lazy" />
+    <span class="program-card-number">0{number}</span>
+  </div>
+  <div class="program-card-content">
+    <h3>{title}</h3>
+    <p>{text}</p>
+  </div>
 </article>
