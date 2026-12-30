@@ -222,7 +222,6 @@ h1, h2, h3 { letter-spacing: var(--type-heading-tracking) !important; }
   letter-spacing: -.06em;
   text-shadow: 0 3px 24px rgba(0, 0, 0, .35);
 }
-.hero-headline-accent { color: var(--blue); }
 .hero h1 .hero-title-line { position: relative; display: block; padding-left: .42em; }
 .hero h1 .hero-title-line::before {
   position: absolute;
