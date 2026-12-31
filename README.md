@@ -22,4 +22,4 @@ Blog posts are Markdown files in `src/content/blog/`. The root `.pages.yml` conf
 4. Add featured images through the image field. Uploads are saved under `public/assets/blog/` and served from `/assets/blog/`.
 5. Save changes to GitHub. Cloudflare Pages should build the connected branch with `npm run build` and publish the `dist/` directory.
 
-Each post needs a title, category, publication date, summary, featured image, and image description. Article content is written in the Markdown editor. New posts are not marked as sample previews by default; the existing sample entries are marked so their preview notice appears only while they remain in the collection.
+Each post needs a title, category, publication date, summary, featured image, image description, and article content. New posts start as drafts; publish them only when the full article is ready.

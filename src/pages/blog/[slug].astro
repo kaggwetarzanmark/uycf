@@ -5,7 +5,7 @@ import { formatBlogDate } from '../../utils/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((entry) => ({
+  return posts.filter(({ body }) => Boolean(body?.trim())).map((entry) => ({
     params: { slug: entry.id },
     props: { entry }
   }));
@@ -23,24 +23,15 @@ const post = entry.data;
         <div class="blog-card-meta"><span>{post.category}</span><time>{formatBlogDate(post.date)}</time></div>
         <h1>{post.title}</h1>
         <p>{post.text}</p>
-        {post.sample && <span class="blog-sample-label">Sample story preview</span>}
       </header>
       <figure class="blog-article-figure">
         <img src={post.image} alt={post.imageAlt} />
-        {post.sample && <figcaption>Illustrative photo — confirm image permissions before publication.</figcaption>}
       </figure>
-      {entry.body?.trim() ? (
-        <div class="blog-article-body"><Content /></div>
-      ) : (
-        <div class="blog-article-preview">
-          <span class="eyebrow">Preview content</span>
-          <p>The full story is coming soon.</p>
-        </div>
-      )}
+      <div class="blog-article-body"><Content /></div>
       <div class="blog-article-more">
         <div>
           <span class="eyebrow">Keep exploring</span>
-          <h2>More stories are on the way.</h2>
+          <h2>Discover more from UYCF.</h2>
         </div>
         <a class="button button-green" href="/blog/">Browse all stories</a>
       </div>

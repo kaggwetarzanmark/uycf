@@ -10,10 +10,9 @@ interface Props {
   text: string;
   image: string;
   imageAlt: string;
-  sample?: boolean;
   featured?: boolean;
 }
-const { slug, category, date, title, text, image, imageAlt, sample = false, featured = false } = Astro.props;
+const { slug, category, date, title, text, image, imageAlt, featured = false } = Astro.props;
 ---
 <a
   class:list={['blog-card', { 'blog-card-featured': featured }]}
@@ -26,7 +25,6 @@ const { slug, category, date, title, text, image, imageAlt, sample = false, feat
   <img src={image} alt={imageAlt} loading={featured ? 'eager' : 'lazy'} />
   <div class="blog-content">
     <div class="blog-card-meta"><span>{category}</span><time>{date}</time></div>
-    {sample && <span class="blog-sample-label">Sample story preview</span>}
     <h3>{title}</h3>
     <p>{text}</p>
     <span class="blog-card-link">Read story <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></span>

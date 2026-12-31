@@ -52,10 +52,7 @@ content:
         label: Keep as draft
         type: boolean
         default: true
-      - name: sample
-        label: Mark as sample preview
-        type: boolean
-        default: false
       - name: body
         label: Article
         type: rich-text
+        required: true

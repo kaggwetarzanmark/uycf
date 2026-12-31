@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ButtonLink from '../components/ButtonLink.astro';
 import ProgramCard from '../components/ProgramCard.astro';
-import ImpactMetric from '../components/ImpactMetric.astro';
 import BlogCard from '../components/BlogCard.astro';
 import CallToAction from '../components/CallToAction.astro';
 import HugeIcon from '../components/HugeIcon.astro';
@@ -13,7 +12,7 @@ import {
   ArrowUpRight01Icon,
   SparklesIcon,
 } from '@hugeicons/core-free-icons';
-import { programs, impactMetrics } from '../data/site';
+import { programs } from '../data/site';
 import { formatBlogDate } from '../utils/blog';
 const focusAreas = [
   { label: 'Health', motif: 'health' },
@@ -28,13 +27,14 @@ const programImages = [
   { src: '/assets/WhatsApp Image 2026-12-29 at 11.21.33.jpeg', alt: 'Young people working together on a community garden' }
 ];
 const blogEntries = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter(({ body }) => Boolean(body?.trim()))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const blogPosts = blogEntries.map(({ id, data }) => ({
   slug: id,
   ...data,
   date: formatBlogDate(data.date)
 }));
-const homepageBlogPosts = blogPosts.filter((item) => item.slug !== 'community-outreach-for-children');
+const homepageBlogPosts = blogPosts;
 ---
 <BaseLayout title="UYCF — Our Voice, Our Rights, Our Future" description="A youth-led organisation advancing the rights, wellbeing, participation and empowerment of children and youth in Uganda.">
   <section class="hero" id="home">
@@ -118,8 +118,7 @@ const homepageBlogPosts = blogPosts.filter((item) => item.slug !== 'community-ou
         <h2>Change we can see.</h2>
         <span class="eyebrow">Our impact</span>
       </div>
-      <div class="metrics">{impactMetrics.map((item) => <ImpactMetric {...item} />)}</div>
-      <p class="placeholder">Sample figures — confirm and update before publishing.</p>
+      <p class="impact-summary">Through youth skills training, child outreach and community-led initiatives, we work to expand opportunity and wellbeing across Uganda.</p>
     </div>
   </section>
 
@@ -168,13 +167,13 @@ const homepageBlogPosts = blogPosts.filter((item) => item.slug !== 'community-ou
         <div><span class="eyebrow">From the blog</span><h2>Stories from our work.</h2><p>Reflections and stories from youth skilling, health and community outreach.</p></div>
         <a class="blog-head-link" href="/blog/">View all stories <HugeIcon icon={ArrowUpRight01Icon} size={16} class="inline-icon" /></a>
       </div>
-      <div class="blog-grid">
+      {homepageBlogPosts.length > 0 && <div class:list={['blog-grid', { 'blog-grid-single': homepageBlogPosts.length === 1 }]}>
         <div class="blog-lead">{homepageBlogPosts.slice(0, 1).map((item) => <BlogCard {...item} featured />)}</div>
-        <div class="blog-latest">
+        {homepageBlogPosts.length > 1 && <div class="blog-latest">
           <h3 class="blog-latest-heading">Latest stories</h3>
           {homepageBlogPosts.slice(1).map((item) => <BlogCard {...item} />)}
-        </div>
-      </div>
+        </div>}
+      </div>}
     </div>
   </section>
   <CallToAction />

@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { formatBlogDate } from '../utils/blog';
 
 const blogEntries = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter(({ body }) => Boolean(body?.trim()))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const blogPosts = blogEntries.map(({ id, data }) => ({
   slug: id,
@@ -47,9 +48,7 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
         </div>
       </div>
 
-      {blogPosts.some(({ sample }) => sample) && <p class="blog-content-note">Posts marked as sample previews are illustrative. Confirm story details and image permissions before publication.</p>}
-
-      <div class="blog-index-grid">
+      <div class:list={['blog-index-grid', { 'blog-index-grid-single': blogPosts.length === 1 }]}>
         {blogPosts.map((post, index) => <BlogCard {...post} featured={index === 0} />)}
       </div>
       <div class="blog-empty-state" data-blog-empty hidden>

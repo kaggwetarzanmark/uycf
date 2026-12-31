@@ -46,8 +46,8 @@
 - Font licenses: `public/fonts/LICENSES.txt`
 
 ## Verification checklist
-- Confirm all ten top-level routes and each generated blog story route exist in `dist/`
+- Confirm all ten top-level routes and each published blog story route exist in `dist/`
 - Confirm navigation and donation links resolve locally
 - Confirm contact actions use `mailto:` only
-- Confirm sample impact and blog values remain visibly marked as placeholders
+- Confirm no sample or placeholder copy appears in production pages
 - Confirm no remote font or image dependency is introduced
