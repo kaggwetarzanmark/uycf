@@ -18,38 +18,33 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
     <div class="container blog-masthead-inner">
       <div class="blog-masthead-copy">
         <span class="eyebrow">The UYCF journal</span>
-        <h1>Stories that move <span>us forward.</span></h1>
-        <p>Explore stories and reflections on youth skills, wellbeing and community-led change in Uganda.</p>
+        <h1>Stories. Skills. Change.</h1>
+        <p>Perspectives from young people and communities building practical skills, protecting children and creating opportunity.</p>
       </div>
       <div class="blog-masthead-art" aria-hidden="true">
-        <span class="blog-art-ring"></span>
-        <span class="blog-art-dot blog-art-dot-blue"></span>
-        <span class="blog-art-dot blog-art-dot-green"></span>
-        <span class="blog-art-dot blog-art-dot-yellow"></span>
-        <span class="blog-art-word">VOICE<br />&amp; VISION</span>
+        <span class="blog-art-number">UYCF</span>
+        <span class="blog-art-caption">Youth &amp; community<br />field notes</span>
       </div>
     </div>
   </section>
 
-  <section class="blog-library" aria-labelledby="blog-library-title">
+  <section class="blog-library" aria-label="Browse UYCF stories">
     <div class="container">
       <div class="blog-library-head">
-        <div>
-          <span class="eyebrow">Ideas, people, progress</span>
-          <h2 id="blog-library-title">Stories from the community.</h2>
+        <p class="blog-results" data-blog-results aria-live="polite">{blogPosts.length} stories to explore</p>
+        <div class="blog-actions">
+          <details class="blog-topics" data-blog-topics>
+            <summary>Browse all topics</summary>
+            <div class="blog-filters" role="group" aria-label="Filter stories by topic">
+              <button type="button" class="blog-filter is-active" data-blog-filter="all" aria-pressed="true">All stories</button>
+              {categories.map((category) => <button type="button" class="blog-filter" data-blog-filter={category} aria-pressed="false">{category}</button>)}
+            </div>
+          </details>
+          <label class="blog-search">
+            <span>Search</span>
+            <input id="blog-search" type="search" placeholder="Search stories" autocomplete="off" />
+          </label>
         </div>
-        <p class="blog-results" data-blog-results aria-live="polite">Showing {blogPosts.length} stories</p>
-      </div>
-
-      <div class="blog-toolbar">
-        <div class="blog-filters" role="group" aria-label="Filter stories by topic">
-          <button type="button" class="blog-filter is-active" data-blog-filter="all" aria-pressed="true">All stories</button>
-          {categories.map((category) => <button type="button" class="blog-filter" data-blog-filter={category} aria-pressed="false">{category}</button>)}
-        </div>
-        <label class="blog-search">
-          <span>Search stories</span>
-          <input id="blog-search" type="search" placeholder="Try skills or wellbeing" autocomplete="off" />
-        </label>
       </div>
 
       {blogPosts.some(({ sample }) => sample) && <p class="blog-content-note">Posts marked as sample previews are illustrative. Confirm story details and image permissions before publication.</p>}
@@ -69,6 +64,7 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
     const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]'));
     const searchInput = document.querySelector<HTMLInputElement>('#blog-search');
+    const topicDisclosure = document.querySelector<HTMLDetailsElement>('[data-blog-topics]');
     const emptyState = document.querySelector<HTMLElement>('[data-blog-empty]');
     const results = document.querySelector<HTMLElement>('[data-blog-results]');
     const resetButton = document.querySelector<HTMLButtonElement>('[data-blog-reset]');
@@ -87,12 +83,17 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
       });
 
       if (emptyState) emptyState.hidden = visibleCount > 0;
-      if (results) results.textContent = `Showing ${visibleCount} of ${cards.length} stories`;
+      if (results) {
+        results.textContent = visibleCount === cards.length
+          ? `${visibleCount} stories to explore`
+          : `${visibleCount} of ${cards.length} stories`;
+      }
     };
 
     filters.forEach((filter) => {
       filter.addEventListener('click', () => {
         activeCategory = filter.dataset.blogFilter ?? 'all';
+        if (topicDisclosure) topicDisclosure.open = false;
         filters.forEach((button) => {
           const isActive = button === filter;
           button.classList.toggle('is-active', isActive);
