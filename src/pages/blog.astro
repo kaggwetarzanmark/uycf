@@ -1,8 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlogCard from '../components/BlogCard.astro';
-import { blogPosts } from '../data/site';
+import { getCollection } from 'astro:content';
+import { formatBlogDate } from '../utils/blog';
 
+const blogEntries = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const blogPosts = blogEntries.map(({ id, data }) => ({
+  slug: id,
+  ...data,
+  date: formatBlogDate(data.date)
+}));
 const categories = [...new Set(blogPosts.map(({ category }) => category))];
 ---
 <BaseLayout title="Blog — UYCF" description="Stories about youth skills, wellbeing and community outreach from Uganda Youth & Children Foundation.">
@@ -12,7 +20,6 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
         <span class="eyebrow">The UYCF journal</span>
         <h1>Stories that move <span>us forward.</span></h1>
         <p>Explore stories and reflections on youth skills, wellbeing and community-led change in Uganda.</p>
-        <div class="blog-preview-note"><span aria-hidden="true"></span> A preview with sample content while our blog is prepared for launch.</div>
       </div>
       <div class="blog-masthead-art" aria-hidden="true">
         <span class="blog-art-ring"></span>
@@ -31,7 +38,7 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
           <span class="eyebrow">Ideas, people, progress</span>
           <h2 id="blog-library-title">Stories from the community.</h2>
         </div>
-        <p class="blog-results" data-blog-results aria-live="polite">Showing {blogPosts.length} sample stories</p>
+        <p class="blog-results" data-blog-results aria-live="polite">Showing {blogPosts.length} stories</p>
       </div>
 
       <div class="blog-toolbar">
@@ -45,7 +52,7 @@ const categories = [...new Set(blogPosts.map(({ category }) => category))];
         </label>
       </div>
 
-      <p class="blog-content-note">Sample article titles, dates and descriptions are placeholders. Confirm all details and image permissions before publication.</p>
+      {blogPosts.some(({ sample }) => sample) && <p class="blog-content-note">Posts marked as sample previews are illustrative. Confirm story details and image permissions before publication.</p>}
 
       <div class="blog-index-grid">
         {blogPosts.map((post, index) => <BlogCard {...post} featured={index === 0} />)}

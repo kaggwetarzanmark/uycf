@@ -1,0 +1,61 @@
+media:
+  - name: blog-images
+    label: Blog images
+    input: public/assets/blog
+    output: /assets/blog
+    categories: [image]
+    rename: safe
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, category, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, category, text]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+      - name: text
+        label: Summary
+        type: text
+        required: true
+      - name: image
+        label: Featured image
+        type: image
+        required: true
+        options:
+          media: blog-images
+          extensions: [jpg, jpeg, png, webp]
+      - name: imageAlt
+        label: Image description
+        type: text
+        required: true
+      - name: draft
+        label: Keep as draft
+        type: boolean
+        default: true
+      - name: sample
+        label: Mark as sample preview
+        type: boolean
+        default: false
+      - name: body
+        label: Article
+        type: rich-text

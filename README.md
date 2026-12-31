@@ -1,43 +1,25 @@
-# Astro Starter Kit: Minimal
+# UYCF website
+
+The site is built with Astro and published as a static site.
+
+## Local development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The production build is written to `dist/`.
 
-## 🚀 Project Structure
+## Blog editing with Pages CMS
 
-Inside of your Astro project, you'll see the following folders and files:
+Blog posts are Markdown files in `src/content/blog/`. The root `.pages.yml` configures the Pages CMS collection and its blog image library. Astro validates the content fields in `src/content.config.ts` and generates the blog index and article pages from these files.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+1. Open [Pages CMS](https://app.pagescms.org/) and sign in with GitHub.
+2. Connect the `kaggwetarzanmark/uycf` repository and select the `main` branch.
+3. Open **Blog posts** to create or edit entries. New entries start as drafts; turn off **Keep as draft** to publish them in the next site build.
+4. Add featured images through the image field. Uploads are saved under `public/assets/blog/` and served from `/assets/blog/`.
+5. Save changes to GitHub. Cloudflare Pages should build the connected branch with `npm run build` and publish the `dist/` directory.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Each post needs a title, category, publication date, summary, featured image, and image description. Article content is written in the Markdown editor. New posts are not marked as sample previews by default; the existing sample entries are marked so their preview notice appears only while they remain in the collection.
