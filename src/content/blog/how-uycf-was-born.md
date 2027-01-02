@@ -3,8 +3,8 @@ title: 'How UYCF Was Born: Hope for Every Child and Youth'
 category: Our story
 date: 2026-12-31
 text: 'UYCF Did Not Start in an Office. It Started as a Quick Response to a Community That Needed a Hand.'
-image: /assets/pexels-marafaphotos-664878403-20362431.jpg.jpeg
-imageAlt: A young person shaping clay on a pottery wheel.
+image: /assets/CEO.jpeg
+imageAlt: Uganda Youth and Children Foundation Chief Executive Officer.
 draft: false
 ---
 
