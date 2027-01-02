@@ -10,8 +10,8 @@ const workAreas = [
     number: '01',
     eyebrow: 'Digital learning and innovation',
     title: 'Rukiga Youth Centre: Computer and Innovation Skilling',
+    lead: 'This is where UYCF began.',
     paragraphs: [
-      'This is where UYCF began.',
       'After visiting a few schools, I realized many schools did not even have a single computer. Children and youth were being left behind in a world moving online.',
       'So in Muhanga Town Council, we opened the Rukiga Youth Centre with eight computers, for free.',
       'Since 2022, children and youth have continuously used the centre for free computer training and internet access. We train them in basic computer skills and software like video editing, graphic designing, and Photoshop, skills they can use for work, business, and innovation.',
@@ -20,6 +20,11 @@ const workAreas = [
     ],
     image: '/assets/uganda-digital-learning.jpg',
     imageAlt: 'Young people learning together in a computer lab',
+    facts: [
+      ['Since', '2022'],
+      ['Starting point', '8 computers'],
+      ['Next ambition', 'A Kigezi innovation hub']
+    ],
     sdg: 'SDG 4: Quality Education | SDG 9: Innovation',
     closing: 'It started with eight computers. It will grow into hope for a lifetime across Kigezi.'
   },
@@ -27,8 +32,8 @@ const workAreas = [
     number: '02',
     eyebrow: 'Market-ready skilling',
     title: 'Youth Skilling: Small Beginnings, Lifetime Impact',
+    lead: 'At Uganda Youth and Children Foundation (UYCF), we train youth, both boys and girls, in practical skills that help them earn a living.',
     paragraphs: [
-      'At Uganda Youth and Children Foundation (UYCF), we train youth, both boys and girls, in practical skills that help them earn a living.',
       'We do not yet own our own workshops. Instead, we partner with two fabrication workshops in Rukiga District, where we connect young people to learn fabrication courtesy of UYCF. There, they gain hands-on skills in welding and metal work, and those we have trained are now able to find jobs and earn an income.',
       'We do the same in tailoring. We partner with local workshops to train youth in fashion, design, and tailoring, where they learn to make suits and other clothing. Some of our trainees have already completed training and are using their skills to work.',
       'It is small, but it is effective. One skilled youth can support himself or herself, help their family, and inspire others in the community.',
@@ -36,14 +41,19 @@ const workAreas = [
     ],
     image: '/assets/uganda-sewing-training.jpg',
     imageAlt: 'A young woman developing practical tailoring skills',
+    facts: [
+      ['Learning partners', '2 fabrication workshops'],
+      ['Skills', 'Welding and tailoring'],
+      ['Next ambition', 'Own UYCF workshops']
+    ],
     closing: 'One skilled youth can support a family and inspire a community.'
   },
   {
     number: '03',
     eyebrow: 'Children and wellbeing',
     title: 'Supporting Children to Stay in School: Keeping Dreams Alive',
+    lead: 'At Uganda Youth and Children Foundation (UYCF), we believe every child deserves a chance to learn, grow, and dream.',
     paragraphs: [
-      'At Uganda Youth and Children Foundation (UYCF), we believe every child deserves a chance to learn, grow, and dream.',
       'In Rukiga District, many children want to stay in school, but poverty at home forces some to drop out. A child may miss school not because they do not love learning, but because their family cannot afford school fees and basic school needs.',
       'That is where UYCF comes in. We currently support 18 children in Rukiga District to stay in school. It may look small, but for each child, it means another term in class, another chance to read and write, and another step towards a better future.',
       'When a child stays in school, the impact goes beyond that one child. It gives hope to the family, inspires other children in the community, and breaks the cycle of poverty for generations.',
@@ -51,6 +61,11 @@ const workAreas = [
     ],
     image: '/assets/uganda-girls-school.jpg',
     imageAlt: 'Young learners taking part in an educational programme',
+    facts: [
+      ['Children supported', '18'],
+      ['Location', 'Rukiga District'],
+      ['Next ambition', 'Reach more learners']
+    ],
     closing: 'Another term in class can become a lifetime of possibility.'
   }
 ];
@@ -91,16 +106,28 @@ const workAreas = [
         <article class="work-project">
           <figure class="work-project-photo">
             <img src={area.image} alt={area.imageAlt} loading="lazy" />
-            <span>{area.number}</span>
+            <span class="work-project-number">{area.number}</span>
           </figure>
           <div class="work-project-copy">
-            <span class="work-section-label">{area.eyebrow}</span>
-            <h2>{area.title}</h2>
-            <div class="work-project-body">
-              {area.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <header class="work-project-heading">
+              <span class="work-section-label">{area.eyebrow}</span>
+              <h2>{area.title}</h2>
+            </header>
+            <div class="work-project-story">
+              <p class="work-project-lead">{area.lead}</p>
+              <div class="work-project-body">
+                {area.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              </div>
             </div>
-            {area.sdg && <p class="work-project-sdg">{area.sdg}</p>}
-            <p class="work-project-closing">{area.closing}</p>
+            <aside class="work-project-facts" aria-label="Project facts">
+              {area.facts.map(([label, value]) => (
+                <div><span>{label}</span><strong>{value}</strong></div>
+              ))}
+            </aside>
+            <footer class="work-project-footer">
+              {area.sdg && <p class="work-project-sdg">{area.sdg}</p>}
+              <p class="work-project-closing">{area.closing}</p>
+            </footer>
           </div>
         </article>
       ))}
@@ -247,26 +274,29 @@ const workAreas = [
     min-width: 0;
     flex-direction: column;
     overflow: hidden;
-    border-bottom: 1px solid rgba(255, 255, 255, .14);
+    margin: 0 0 72px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 24px;
     background: transparent;
   }
 
   .work-project:first-child { padding-top: 0; }
-  .work-project:last-child { border-bottom: 0; }
+  .work-project:last-child { margin-bottom: 0; }
 
   .work-project-photo {
     position: relative;
-    height: clamp(340px, 42vw, 560px);
-    min-height: clamp(340px, 42vw, 560px);
+    height: clamp(360px, 40vw, 520px);
+    min-height: clamp(360px, 40vw, 520px);
     margin: 0;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: 23px 23px 0 0;
   }
 
   .work-project-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 42%;
   }
 
   .work-project-photo::after {
@@ -276,7 +306,7 @@ const workAreas = [
     content: "";
   }
 
-  .work-project-photo > span {
+  .work-project-number {
     position: absolute;
     z-index: 1;
     right: 24px;
@@ -289,17 +319,35 @@ const workAreas = [
   .work-project-copy {
     display: flex;
     flex: 1;
-    flex-direction: column;
-    max-width: 940px;
-    padding: 34px 0 58px;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 28px 48px;
+    max-width: none;
+    padding: clamp(32px, 4vw, 54px);
   }
 
-  .work-project-copy h2 {
-    max-width: 860px;
-    margin: 0 0 18px;
+  .work-project-heading {
+    width: 100%;
+  }
+
+  .work-project-heading h2 {
+    max-width: 980px;
+    margin: 0;
     font-size: clamp(2rem, 3.8vw, 3.2rem);
     line-height: 1.08;
     letter-spacing: -.06em;
+  }
+
+  .work-project-story {
+    width: min(720px, calc(100% - 260px));
+  }
+
+  .work-project-lead {
+    max-width: 720px;
+    margin: 0 0 18px;
+    color: var(--white);
+    font: 700 clamp(1.12rem, 1.7vw, 1.35rem)/1.55 Sora, sans-serif;
   }
 
   .work-project-body {
@@ -308,16 +356,52 @@ const workAreas = [
   }
 
   .work-project-body p {
-    max-width: 820px;
+    max-width: 720px;
     margin: 0;
     color: #c7d3e2;
     font-size: 1.02rem;
     line-height: 1.78;
   }
 
+  .work-project-facts {
+    width: 220px;
+    border-left: 1px solid rgba(255, 255, 255, .14);
+  }
+
+  .work-project-facts > div {
+    padding: 14px 0 14px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+  }
+
+  .work-project-facts > div:first-child { padding-top: 0; }
+  .work-project-facts > div:last-child { border-bottom: 0; }
+
+  .work-project-facts span,
+  .work-project-facts strong {
+    display: block;
+  }
+
+  .work-project-facts span {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .work-project-facts strong {
+    color: var(--white);
+    font-size: .92rem;
+  }
+
+  .work-project-footer {
+    width: 100%;
+  }
+
   .work-project-sdg {
     max-width: 820px;
-    margin: 22px 0 0;
+    margin: 4px 0 0;
     padding: 14px 0 0;
     border-top: 1px solid rgba(255, 255, 255, .12);
     color: var(--green);
@@ -329,8 +413,9 @@ const workAreas = [
 
   .work-project-closing {
     max-width: 820px;
-    margin: 24px 0 0;
+    margin: 18px 0 0;
     padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
     color: var(--white);
     font: 700 1.02rem/1.45 Sora, sans-serif;
   }
@@ -401,12 +486,31 @@ const workAreas = [
 
     .work-projects { padding: 64px 0 68px; }
     .work-project-list { grid-template-columns: 1fr; gap: 0; }
-    .work-project { border-radius: 0; }
-    .work-project-photo { min-height: 250px; height: 250px; border-radius: 14px; }
-    .work-project-photo > span { right: 18px; bottom: 14px; }
-    .work-project-copy { padding: 24px 0 36px; }
-    .work-project-copy h2 { font-size: var(--type-heading-mobile); }
+    .work-project { margin-bottom: 28px; border-radius: 16px; }
+    .work-project:last-child { margin-bottom: 0; }
+    .work-project-photo { min-height: 250px; height: 250px; border-radius: 15px 15px 0 0; }
+    .work-project-number { right: 18px; bottom: 14px; }
+    .work-project-copy { display: block; padding: 24px 20px 26px; }
+    .work-project-heading h2 { font-size: var(--type-heading-mobile); }
+    .work-project-story { width: 100%; margin-top: 22px; }
+    .work-project-lead { font-size: 1.08rem; }
     .work-project-body p { font-size: .96rem; }
+    .work-project-facts {
+      display: grid;
+      width: 100%;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 24px 0 0;
+      border-left: 0;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+    }
+    .work-project-facts > div {
+      padding: 14px 8px 10px 0;
+      border-right: 1px solid rgba(255, 255, 255, .1);
+      border-bottom: 0;
+    }
+    .work-project-facts > div:not(:first-child) { padding-left: 10px; }
+    .work-project-facts > div:last-child { border-right: 0; }
+    .work-project-facts strong { font-size: .78rem; line-height: 1.35; }
 
     .work-approach { padding: 58px 0 64px; }
     .work-approach-layout { grid-template-columns: 1fr; gap: 22px; }
