@@ -15,38 +15,26 @@ const blogPosts = blogEntries.map(({ id, data }) => ({
 const categories = [...new Set(blogPosts.map(({ category }) => category))];
 ---
 <BaseLayout title="Blog — UYCF" description="Stories about youth skills, wellbeing and community outreach from Uganda Youth & Children Foundation.">
-  <section class="blog-masthead">
-    <div class="container blog-masthead-inner">
-      <div class="blog-masthead-copy">
-        <span class="eyebrow">The UYCF journal</span>
-        <h1>Stories. Skills. Change.</h1>
-        <p>Perspectives from young people and communities building practical skills, protecting children and creating opportunity.</p>
-      </div>
-      <div class="blog-masthead-art" aria-hidden="true">
-        <span class="blog-art-number">UYCF</span>
-        <span class="blog-art-caption">Youth &amp; community<br />field notes</span>
-      </div>
-    </div>
-  </section>
-
   <section class="blog-library" aria-label="Browse UYCF stories">
     <div class="container">
-      <div class="blog-library-head">
-        <p class="blog-results" data-blog-results aria-live="polite">{blogPosts.length} stories to explore</p>
-        <div class="blog-actions">
-          <details class="blog-topics" data-blog-topics>
-            <summary>Browse all topics</summary>
-            <div class="blog-filters" role="group" aria-label="Filter stories by topic">
-              <button type="button" class="blog-filter is-active" data-blog-filter="all" aria-pressed="true">All stories</button>
-              {categories.map((category) => <button type="button" class="blog-filter" data-blog-filter={category} aria-pressed="false">{category}</button>)}
-            </div>
-          </details>
-          <label class="blog-search">
-            <span>Search</span>
-            <input id="blog-search" type="search" placeholder="Search stories" autocomplete="off" />
-          </label>
+      {blogPosts.length > 1 && (
+        <div class="blog-library-head">
+          <p class="blog-results" data-blog-results aria-live="polite">{blogPosts.length} stories to explore</p>
+          <div class="blog-actions">
+            <details class="blog-topics" data-blog-topics>
+              <summary>Browse all topics</summary>
+              <div class="blog-filters" role="group" aria-label="Filter stories by topic">
+                <button type="button" class="blog-filter is-active" data-blog-filter="all" aria-pressed="true">All stories</button>
+                {categories.map((category) => <button type="button" class="blog-filter" data-blog-filter={category} aria-pressed="false">{category}</button>)}
+              </div>
+            </details>
+            <label class="blog-search">
+              <span>Search</span>
+              <input id="blog-search" type="search" placeholder="Search stories" autocomplete="off" />
+            </label>
+          </div>
         </div>
-      </div>
+      )}
 
       <div class:list={['blog-index-grid', { 'blog-index-grid-single': blogPosts.length === 1 }]}>
         {blogPosts.map((post, index) => <BlogCard {...post} featured={index === 0} />)}
